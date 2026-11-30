@@ -26,6 +26,10 @@
 
 **第六课：** [S2-03：超时、重试、错误分类与模型适配](courses/week-02/S2-03-timeout-retry-error-handling-model-adapter.md)，新增有限重试、指数退避、错误分类、模型适配层和统一 API 错误响应。
 
+**第七课：** [S3-01：Function Calling / Tool Calling 执行机制](courses/week-03/S3-01-function-calling.md)，实现模型提出工具请求、应用执行工具、ToolMessage 回传和单轮工具调用闭环。
+
+**第八课：** [S3-02：工具定义、参数 Schema 与结果返回](courses/week-03/S3-02-tool-definition-schema-results.md)，新增显式 Pydantic 参数 Schema、两个工具、工具注册、参数校验和结果回传。
+
 采用“每学一个知识点，就写代码并逐步完善项目”的方式。每节课必须包含概念解释、可运行代码、执行链路分析、项目实践、测试练习、Summary 和 3–5 道面试题及参考答案。
 
 ## 12 周路线

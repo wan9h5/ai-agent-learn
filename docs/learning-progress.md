@@ -78,3 +78,20 @@
 - 真实服务联调：待学习者在原有 .env 下运行 CLI 或 FastAPI；本次没有读取或提交真实密钥，也没有调用真实模型。
 - 学习验收：待完成；教材与代码已准备不代表已经掌握。
 - 下一节：第三周 S3-01 Function Calling / Tool Calling 的执行机制。
+
+## S3-01：Function Calling / Tool Calling 执行机制
+
+- 教材与代码：app/lesson07.py、tests/test_lesson07.py 和 S3-01 讲义已存在于仓库。
+- 课程边界：单轮工具调用闭环，不包含持续 Agent 循环；工具读取内置指标目录，不连接数据库。
+- 学习验收：待学习者完成本地运行和知识复盘。
+- 下一节：S3-02 工具定义、参数 Schema 与结果返回。
+
+## S3-02：工具定义、参数 Schema 与结果返回
+
+- 新增文件：app/lesson08.py、tests/test_lesson08.py 和 S3-02 讲义。
+- 功能：两个独立工具、显式 Pydantic args_schema、JSON Schema 查看、Tool Registry、参数校验、业务错误、工具执行异常和 ToolMessage 回传。
+- 测试设计：覆盖工具 Schema、正常结果、别名、未知指标、搜索、缺失/错误/空白/额外参数、未知工具、工具异常、多工具调用和模型结果回传。
+- 自动验证：本次通过 GitHub Git Data API 写入单个提交；当前执行环境未安装项目的 langchain-core 依赖，因此没有声称 pytest 已通过。请在学习者本地运行讲义中的 pytest 命令。
+- 真实服务联调：ask 命令复用原有 .env；本次没有读取密钥，也没有调用真实模型。
+- 学习验收：待完成；代码和讲义已同步不代表已经掌握。
+- 下一节：S3-03 使用 LangChain 构建 Agent 循环。
