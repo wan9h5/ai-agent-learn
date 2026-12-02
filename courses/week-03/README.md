@@ -35,6 +35,20 @@
 
 **实践任务：** 构建能选择工具、读取结果并结束任务的 Agent，加入最大迭代次数。
 
+
+### S3-03：使用 LangChain 构建 Agent 循环
+<badge>代码与讲义已提交，待本地验收</badge>
+
+**课程文档：** [S3-03-langchain-agent-loop.md](./S3-03-langchain-agent-loop.md)
+
+**新增代码：**
+- `projects/database-agent/app/lesson09.py`
+- `projects/database-agent/tests/test_lesson09.py`
+
+**实践任务：** 将单轮工具调用扩展为多轮 Agent Loop，完整保留 AIMessage 与 ToolMessage 历史，设置最大工具调用轮次，并在达到上限后进行不带工具的最终归纳。
+
+**本节范围：** 基于 LangChain Core 显式实现 Agent 循环；不使用高层 create_agent() 封装，不连接真实数据库，不执行 SQL。
+
 ## 本周验收
 
 - 三节课的代码均能按文档运行。

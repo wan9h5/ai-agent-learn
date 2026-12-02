@@ -30,6 +30,8 @@
 
 **第八课：** [S3-02：工具定义、参数 Schema 与结果返回](courses/week-03/S3-02-tool-definition-schema-results.md)，新增显式 Pydantic 参数 Schema、两个工具、工具注册、参数校验和结果回传。
 
+**第九课：** [S3-03：使用 LangChain 构建 Agent 循环](courses/week-03/S3-03-langchain-agent-loop.md)，将单轮 Tool Calling 扩展为多轮工具调用、消息历史更新、终止判断和最大迭代次数控制。
+
 采用“每学一个知识点，就写代码并逐步完善项目”的方式。每节课必须包含概念解释、可运行代码、执行链路分析、项目实践、测试练习、Summary 和 3–5 道面试题及参考答案。
 
 ## 12 周路线

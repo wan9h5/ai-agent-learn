@@ -32,6 +32,11 @@
 - 模型是否直接执行工具？
 - 如何定义工具 Schema 并验证参数？
 - 工具失败时如何决定重试、返回错误或终止？
+- 单轮 Tool Calling 与 Agent Loop 有什么区别？
+- 为什么每轮都要把 AIMessage 和 ToolMessage 追加到消息历史？
+- 一个 AIMessage 包含多个 tool_calls 时，应该如何计算迭代轮次？
+- Agent 为什么必须由应用程序设置最大工具调用轮次，而不能只依赖 Prompt？
+- 达到最大工具调用轮次后，如何安全地生成最终回答？
 
 ### RAG
 - RAG 为什么需要切分文档？
