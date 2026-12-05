@@ -32,6 +32,8 @@
 
 **第九课：** [S3-03：使用 LangChain 构建 Agent 循环](courses/week-03/S3-03-langchain-agent-loop.md)，将单轮 Tool Calling 扩展为多轮工具调用、消息历史更新、终止判断和最大迭代次数控制。
 
+**第十课：** [S4-01：数据库 Schema 与元数据读取](courses/week-04/S4-01-database-schema-metadata.md)，新增真实 SQLite 元数据读取及 Agent 工具。
+
 采用“每学一个知识点，就写代码并逐步完善项目”的方式。每节课必须包含概念解释、可运行代码、执行链路分析、项目实践、测试练习、Summary 和 3–5 道面试题及参考答案。
 
 ## 12 周路线
