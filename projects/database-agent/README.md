@@ -1,8 +1,8 @@
 # Database Agent：持续演进的课程项目
 
-当前阶段：**S1-01 至 S2-03 已完成；S3-01 至 S3-03 的代码和课程文档已加入，等待本地运行验收。**
+当前阶段：**S1-01 至 S3-03 的课程代码已加入；S4-01 Schema 读取与 S4-02 自然语言转 SQL 已加入，等待本地运行验收。**
 
-项目目前提供真实模型调用、多轮历史、流式输出、结构化查询意图、Prompt Template、Pydantic 校验、有限重试、模型适配，以及基于 LangChain Core 的 Agent 循环演示。当前尚未连接真实数据库，也没有执行 SQL。
+项目目前提供真实模型调用、多轮历史、结构化输出、可靠模型调用、LangChain Agent 循环，以及基于 SQLite 的 Database Agent。S4-01 读取真实 Schema；S4-02 根据 Schema 生成并执行只读 SQL，再将结果交给模型解释。
 
 ## S3-01：Function Calling / Tool Calling
 
@@ -79,3 +79,32 @@ schema、lookup 和 search 命令不调用模型；ask 命令使用已有 .env �
 本节复用原有 .env 和模型配置，不新增依赖。最大轮次限制的是模型请求工具的轮数；达到上限后，最多再进行一次不绑定工具的最终归纳。本节仍不连接真实数据库，也不执行 SQL。
 
 ---
+
+
+## S4-01：数据库 Schema 与元数据读取
+
+课程文档：[S4-01 数据库 Schema 与元数据读取](../../courses/week-04/S4-01-database-schema-metadata.md)
+
+新增文件：
+- app/lesson10.py：读取 SQLite 表、列、声明类型和外键；通过闭包固定数据库路径并提供 Schema 工具。
+- tests/test_lesson10.py：覆盖正常 Schema、缺失数据库和空数据库。
+
+## S4-02：自然语言转 SQL 与结果处理
+
+课程文档：[S4-02 自然语言转 SQL 与结果处理](../../courses/week-04/S4-02-natural-language-to-sql-results.md)
+
+新增文件：
+- app/lesson11.py：初始化示例数据、只读 SQL 执行、Schema/SQL 两个工具、Agent 入口和 CLI。
+- tests/test_lesson11.py：覆盖查询结果、空结果、行数上限、只读限制、Schema 前置条件和完整 Agent 工具调用链。
+
+运行示例：
+
+~~~powershell
+python -m app.lesson11 init
+python -m app.lesson11 schema
+python -m app.lesson11 sql "SELECT name, amount_cents FROM orders"
+python -m app.lesson11 ask "统计每个客户的订单数量和消费总额，金额按元展示。"
+python -m pytest tests/test_lesson11.py -q
+~~~
+
+init/schema/sql 不需要模型 API Key；ask 沿用现有 .env。数据库路径由后端闭包绑定，不作为模型工具参数。本节提供基础只读保护和 100 行返回上限；更完整的 SQL 策略、超时和人工确认安排在 S4-03。

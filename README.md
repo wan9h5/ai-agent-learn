@@ -34,6 +34,8 @@
 
 **第十课：** [S4-01：数据库 Schema 与元数据读取](courses/week-04/S4-01-database-schema-metadata.md)，新增真实 SQLite 元数据读取及 Agent 工具。
 
+**第十一课：** [S4-02：自然语言转 SQL 与结果处理](courses/week-04/S4-02-natural-language-to-sql-results.md)，新增只读 SQL 工具、查询结果结构化返回与自然语言回答。
+
 采用“每学一个知识点，就写代码并逐步完善项目”的方式。每节课必须包含概念解释、可运行代码、执行链路分析、项目实践、测试练习、Summary 和 3–5 道面试题及参考答案。
 
 ## 12 周路线
