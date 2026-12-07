@@ -9,6 +9,15 @@ from app.lesson06 import build_chat_model
 from app.lesson09 import run_agent_loop
 
 
+DATABASE_SCHEMA_SYSTEM_PROMPT = """你是一个严谨的数据库结构助手。
+1. 只有在需要了解数据库表、字段或表关系时，才调用 get_database_schema。
+2. 必须根据工具实际返回的结构回答，不得编造表名、字段名或关联关系。
+3. 本工具只读取数据库元数据，不读取业务记录，也不执行 SQL。
+4. 如果工具结果不足以回答问题，应明确说明无法确认的部分。
+5. 使用中文回答。
+"""
+
+
 def read_schema(db_path: Path) -> list[dict]:
     """Inspect ordinary tables without reading business rows."""
     uri = db_path.resolve().as_uri() + "?mode=ro"
@@ -85,6 +94,7 @@ def main() -> None:
             build_chat_model(),
             "只解释数据库结构，不执行 SQL 查询。必要时调用结构工具。用户问题：" + args.question,
             tools=(build_schema_tool(args.db),),
+            system_prompt=DATABASE_SCHEMA_SYSTEM_PROMPT,
         )
         print(result.answer)
 

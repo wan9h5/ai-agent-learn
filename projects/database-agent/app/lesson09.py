@@ -115,6 +115,7 @@ def run_agent_loop(
     *,
     max_tool_iterations: int = 5,
     tools: Sequence[BaseTool] = DEFAULT_TOOLS,
+    system_prompt: str = AGENT_SYSTEM_PROMPT,
 ) -> AgentRunResult:
     """Run a model -> tools -> model loop with a hard tool-round limit.
 
@@ -125,6 +126,8 @@ def run_agent_loop(
     """
     if not isinstance(question, str) or not question.strip():
         raise ValueError("用户输入不能为空。")
+    if not isinstance(system_prompt, str) or not system_prompt.strip():
+        raise ValueError("system_prompt 必须是非空字符串。")
     _validate_max_tool_iterations(max_tool_iterations)
 
     selected_tools = tuple(tools)
@@ -144,7 +147,7 @@ def run_agent_loop(
     model_with_tools = model.bind_tools(list(selected_tools))
 
     messages: list[BaseMessage] = [
-        SystemMessage(content=AGENT_SYSTEM_PROMPT),
+        SystemMessage(content=system_prompt),
         HumanMessage(content=question.strip()),
     ]
     iterations: list[AgentIteration] = []
@@ -191,7 +194,7 @@ def run_agent_loop(
     # synthesis call, so the model can explain current results but cannot loop again.
     messages[0] = SystemMessage(
         content=(
-            AGENT_SYSTEM_PROMPT
+            system_prompt
             + "\n\n当前任务已达到最大工具调用轮次。你现在不能再调用任何工具。"
             "请只根据已经获得的工具结果和已有上下文给出当前能够得出的结论，"
             "并明确说明仍然无法确认的部分。"

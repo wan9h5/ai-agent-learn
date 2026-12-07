@@ -225,3 +225,31 @@ def test_agent_rejects_non_ai_model_response():
 
     with pytest.raises(TypeError, match="AIMessage"):
         run_agent_loop(model, "查询订单数。")
+
+
+def test_agent_uses_custom_system_prompt_for_tool_decisions():
+    tool_response = _ai_message(
+        ("lookup_metric_definition", {"metric": "订单数"}, "call_custom_prompt_001")
+    )
+    final_response = AIMessage(content="已根据工具结果回答。")
+    model = FakeModel([tool_response, final_response])
+    custom_prompt = "你是数据库结构助手，只能根据工具结果回答。"
+
+    result = run_agent_loop(
+        model,
+        "查询数据库结构。",
+        system_prompt=custom_prompt,
+    )
+
+    assert result.answer == "已根据工具结果回答。"
+    assert model.bound_invocations[0][0].content == custom_prompt
+    assert model.bound_invocations[1][0].content == custom_prompt
+
+
+def test_agent_rejects_empty_system_prompt():
+    model = FakeModel([])
+
+    with pytest.raises(ValueError, match="system_prompt"):
+        run_agent_loop(model, "查询订单数。", system_prompt="   ")
+
+    assert model.bound_invocations == []
