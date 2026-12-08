@@ -167,3 +167,8 @@ python -m pytest -q
 ~~~
 
 CI 不需要真实模型或硅基流动 API Key；模型和 Embedding 调用均使用 Mock/Fake 测试对象，不会产生 API 费用。详细说明见 [自动测试文档](../../docs/continuous-integration.md)。
+
+
+### CI 首次验收结果
+
+2026-12-08 首次完整 GitHub Actions 回归测试通过：Python 3.12，183 passed，4 warnings；依赖一致性检查和 Python 编译检查均通过。详见 [GitHub Actions Run #11](https://github.com/wan9h5/ai-agent-learn/actions/runs/48041399868)。
