@@ -66,7 +66,7 @@ def _normalize_sql(sql: str) -> str:
         raise ValueError(f"SQL 长度不能超过 {MAX_SQL_LENGTH} 个字符。")
     if "\x00" in normalized:
         raise ValueError("SQL 不能包含空字符。")
-    if re.match(r"^(SELECT|WITH)\\b", normalized, flags=re.IGNORECASE) is None:
+    if re.match(r"^(SELECT|WITH)\b", normalized, flags=re.IGNORECASE) is None:
         raise ValueError("只允许 SELECT 或 WITH 查询。")
 
     return normalized
