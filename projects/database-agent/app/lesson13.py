@@ -284,6 +284,8 @@ def build_embeddings(model_name: str | None = None) -> OpenAIEmbeddings:
         # OpenAI-compatible providers may not support the SDK's tokenization path.
         check_embedding_ctx_length=False,
         encoding_format="float",
+        # Keep each request moderate; this is the number of texts per API batch.
+        chunk_size=32,
     )
 
 
@@ -366,6 +368,9 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 0
 
+        # Load .env before resolving the model name; otherwise a custom
+        # EMBEDDING_MODEL in .env would be ignored by the CLI.
+        load_dotenv(PROJECT_ROOT / ".env", override=False)
         embedding_model = (
             args.embedding_model
             or os.getenv("EMBEDDING_MODEL", "").strip()
