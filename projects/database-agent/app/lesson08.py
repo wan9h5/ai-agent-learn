@@ -122,23 +122,38 @@ def search_metric_catalog(keyword: str) -> str:
     normalized_keyword = keyword.casefold()
     matches: list[dict[str, str]] = []
 
-    for metric, definition in METRIC_CATALOG.items():
-        aliases = [
-            alias
-            for alias, canonical_name in METRIC_ALIASES.items()
-            if canonical_name == metric
-        ]
-        searchable_text = " ".join(
-            [metric, definition["description"], *aliases]
-        ).casefold()
+    # Prefer a direct metric-name match. Otherwise, search aliases and
+    # descriptions so broad descriptive terms can still discover metrics.
+    name_matches = [
+        metric
+        for metric in METRIC_CATALOG
+        if normalized_keyword in metric.casefold()
+    ]
 
-        if normalized_keyword in searchable_text:
-            matches.append(
-                {
-                    "metric": metric,
-                    "description": definition["description"],
-                }
-            )
+    if name_matches:
+        selected_metrics = name_matches
+    else:
+        selected_metrics = []
+        for metric, definition in METRIC_CATALOG.items():
+            aliases = [
+                alias
+                for alias, canonical_name in METRIC_ALIASES.items()
+                if canonical_name == metric
+            ]
+            searchable_text = " ".join(
+                [definition["description"], *aliases]
+            ).casefold()
+
+            if normalized_keyword in searchable_text:
+                selected_metrics.append(metric)
+
+    for metric in selected_metrics:
+        matches.append(
+            {
+                "metric": metric,
+                "description": METRIC_CATALOG[metric]["description"],
+            }
+        )
 
     return _json_text(
         {
