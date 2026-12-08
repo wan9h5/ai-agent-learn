@@ -1,5 +1,7 @@
 # AI Agent Learn
 
+[![Python CI](https://github.com/wan9h5/ai-agent-learn/actions/workflows/python-ci.yml/badge.svg)](https://github.com/wan9h5/ai-agent-learn/actions/workflows/python-ci.yml)
+
 面向具备 Python、Node.js、NestJS、React 和 MySQL 基础的开发者，系统学习 AI Agent 工程开发，并兼顾岗位面试与真实产品落地。
 
 ## 学习目标
@@ -73,6 +75,7 @@
 - docs/technical-principles.md：技术选型与工程原则
 - docs/projects.md：项目规划
 - docs/interview-plan.md：面试学习要求
+- docs/continuous-integration.md：GitHub Actions 自动测试说明
 - courses/00-roadmap.md：完整课程安排
 - courses/lesson-template.md：每节课模板
 - courses/week-01/ 至 courses/week-12/：每周课程目标与 3 节课安排
