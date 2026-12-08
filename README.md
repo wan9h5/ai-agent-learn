@@ -36,6 +36,8 @@
 
 **第十一课：** [S4-02：自然语言转 SQL 与结果处理](courses/week-04/S4-02-natural-language-to-sql-results.md)，新增只读 SQL 工具、查询结果结构化返回与自然语言回答。
 
+**第十二课：** [S4-03：只读权限、SQL 限制、超时和人工确认](courses/week-04/S4-03-sql-security-timeout-human-approval.md)，为 Database Agent 增加表白名单、SQLite Authorizer、查询超时和人工审批。
+
 采用“每学一个知识点，就写代码并逐步完善项目”的方式。每节课必须包含概念解释、可运行代码、执行链路分析、项目实践、测试练习、Summary 和 3–5 道面试题及参考答案。
 
 ## 12 周路线
