@@ -130,3 +130,24 @@ sql 和 ask 在执行查询前都会展示 SQL 并要求输入 y。没有人工�
 本节没有重新实现 Agent Loop，而是复用第九课的 run_agent_loop，只替换为具备后端安全控制的数据库工具。
 
 第四周完成后，Database Agent 已具备 Schema 读取、自然语言转 SQL、查询结果处理和基础安全控制。下一周进入 RAG。
+
+
+## S5-01：文档解析、切分与 Embedding
+
+课程文档：[S5-01 文档解析、切分与 Embedding](../../courses/week-05/S5-01-document-loading-splitting-embedding.md)
+
+新增文件：
+- app/lesson13.py：加载 Markdown/TXT、构建 LangChain Document、递归文本切分、Embedding、向量校验和 JSONL 持久化。
+- tests/test_lesson13.py：使用 FakeEmbeddings 离线测试文档读取、切分、元数据、向量校验和保存。
+- knowledge_base/：包含数据库数据字典和业务指标口径两份示例知识文档。
+
+运行示例：
+
+~~~powershell
+python -m app.lesson13 preview
+python -m app.lesson13 preview --chunk-size 400 --chunk-overlap 60
+python -m app.lesson13 ingest
+python -m pytest tests/test_lesson13.py -q
+~~~
+
+preview 不调用模型；ingest 调用 Embedding API，默认模型为 text-embedding-3-small。Embedding API 配置优先读取 EMBEDDING_* 环境变量，未单独配置时可回退复用 LLM_* 配置。向量输出为 data/rag/lesson13_embeddings.jsonl，生成数据不提交到 Git。
