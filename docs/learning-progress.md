@@ -149,3 +149,13 @@
 - 将生成目录 projects/database-agent/data/rag/ 加入 .gitignore，避免误提交向量数据。
 - 更新根 README 和 Database Agent README，补齐第十三课入口与当前阶段。
 - 说明：本次审查基于 GitHub 源码静态检查；当前执行环境无法连接 GitHub 拉取工作区，因此未实际运行 pytest，也未发送真实 Embedding 请求。测试仍需在本地验收。
+
+
+## GitHub Actions：自动回归测试
+
+- 工作流：.github/workflows/python-ci.yml，已在 GitHub Actions 中识别并启用。
+- 触发条件：push 到 main、针对 main 的 Pull Request、手动 workflow_dispatch。
+- 最新验证：2026-12-08，Python 3.12，依赖安装成功、pip check 通过、compileall 通过、pytest **183 passed，4 warnings**。
+- 本次 CI 首轮发现 7 个旧测试失败，已修复：FastAPI 空输入测试依赖隔离、指标搜索优先匹配指标名、订单示例总额预期修正为 730 元、SQLite Authorizer 对 main 数据库名称为空值的兼容。
+- CI 不配置真实 API Key；模型调用和 Embedding 测试使用 Mock/Fake，不产生真实 API 请求。
+- 最新运行记录：[GitHub Actions Run #11](https://github.com/wan9h5/ai-agent-learn/actions/runs/48041399868)。
