@@ -8,6 +8,7 @@ from app.lesson13 import (
     load_documents,
     save_embedding_records,
     split_documents,
+    build_embeddings,
 )
 
 
@@ -181,6 +182,7 @@ def test_embed_chunks_rejects_inconsistent_vector_dimensions():
             embedding_model="fake-embedding-v1",
         )
 
+
 def test_embed_chunks_requires_a_model_name():
     chunks = split_documents([make_document()], chunk_size=500, chunk_overlap=20)
 
@@ -191,3 +193,39 @@ def test_embed_chunks_requires_a_model_name():
 def test_save_embedding_records_rejects_empty_records(tmp_path):
     with pytest.raises(ValueError, match="没有可保存"):
         save_embedding_records([], tmp_path / "vectors.jsonl")
+
+
+def test_build_embeddings_uses_siliconflow_settings(monkeypatch):
+    captured = {}
+
+    class FakeOpenAIEmbeddings:
+        def __init__(self, **kwargs):
+            captured.update(kwargs)
+
+    monkeypatch.setenv("SILICONFLOW_API_KEY", "test-siliconflow-key")
+    monkeypatch.setenv("EMBEDDING_BASE_URL", "https://api.siliconflow.cn/v1")
+    monkeypatch.setenv("EMBEDDING_MODEL", "BAAI/bge-m3")
+    monkeypatch.setenv("EMBEDDING_TIMEOUT_SECONDS", "25")
+    monkeypatch.setattr(
+        "app.lesson13.OpenAIEmbeddings",
+        FakeOpenAIEmbeddings,
+    )
+
+    client = build_embeddings()
+
+    assert isinstance(client, FakeOpenAIEmbeddings)
+    assert captured["api_key"] == "test-siliconflow-key"
+    assert captured["base_url"] == "https://api.siliconflow.cn/v1"
+    assert captured["model"] == "BAAI/bge-m3"
+    assert captured["request_timeout"] == 25.0
+    assert captured["max_retries"] == 0
+    assert captured["chunk_size"] == 32
+
+
+def test_build_embeddings_rejects_missing_siliconflow_key(monkeypatch):
+    monkeypatch.setenv("SILICONFLOW_API_KEY", "")
+    monkeypatch.setenv("EMBEDDING_BASE_URL", "https://api.siliconflow.cn/v1")
+    monkeypatch.setenv("EMBEDDING_MODEL", "BAAI/bge-m3")
+
+    with pytest.raises(Exception, match="SILICONFLOW_API_KEY"):
+        build_embeddings()
