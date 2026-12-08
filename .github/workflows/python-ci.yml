@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: python-ci-\${{ github.ref }}
+  group: python-ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
