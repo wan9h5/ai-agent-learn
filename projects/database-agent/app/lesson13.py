@@ -242,19 +242,16 @@ def build_embeddings(model_name: str | None = None) -> OpenAIEmbeddings:
     """Build the OpenAI-compatible embedding client from local environment values."""
     load_dotenv(PROJECT_ROOT / ".env", override=False)
 
-    api_key = (
-        os.getenv("EMBEDDING_API_KEY", "").strip()
-        or os.getenv("LLM_API_KEY", "").strip()
-    )
+    # Keep the Embedding credential separate from the chat-model credential.
+    api_key = os.getenv("SILICONFLOW_API_KEY", "").strip()
     base_url = (
         os.getenv("EMBEDDING_BASE_URL", "").strip()
-        or os.getenv("LLM_BASE_URL", "").strip()
-        or "https://api.openai.com/v1"
+        or "https://api.siliconflow.cn/v1"
     )
     resolved_model = (
         model_name
         or os.getenv("EMBEDDING_MODEL", "").strip()
-        or "text-embedding-3-small"
+        or "BAAI/bge-m3"
     )
     timeout_text = os.getenv(
         "EMBEDDING_TIMEOUT_SECONDS",
@@ -263,7 +260,7 @@ def build_embeddings(model_name: str | None = None) -> OpenAIEmbeddings:
 
     if not api_key or api_key == "replace-with-your-api-key":
         raise EmbeddingConfigurationError(
-            "请在本地 .env 中配置 EMBEDDING_API_KEY 或 LLM_API_KEY。"
+            "请在本地 .env 中配置 SILICONFLOW_API_KEY（不要把密钥写入源码或提交到 Git）。"
         )
 
     try:
@@ -372,7 +369,7 @@ def main(argv: list[str] | None = None) -> int:
         embedding_model = (
             args.embedding_model
             or os.getenv("EMBEDDING_MODEL", "").strip()
-            or "text-embedding-3-small"
+            or "BAAI/bge-m3"
         )
         embedding_client = build_embeddings(embedding_model)
         records = embed_chunks(
