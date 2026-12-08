@@ -4,6 +4,7 @@ import pytest
 from langchain_core.documents import Document
 
 from app.lesson13 import (
+    EmbeddingConfigurationError,
     embed_chunks,
     load_documents,
     save_embedding_records,
@@ -227,5 +228,8 @@ def test_build_embeddings_rejects_missing_siliconflow_key(monkeypatch):
     monkeypatch.setenv("EMBEDDING_BASE_URL", "https://api.siliconflow.cn/v1")
     monkeypatch.setenv("EMBEDDING_MODEL", "BAAI/bge-m3")
 
-    with pytest.raises(Exception, match="SILICONFLOW_API_KEY"):
+    # A chat-model key must never be silently reused for the embedding provider.
+    monkeypatch.setenv("LLM_API_KEY", "chat-model-key-must-not-be-used")
+
+    with pytest.raises(EmbeddingConfigurationError, match="SILICONFLOW_API_KEY"):
         build_embeddings()
