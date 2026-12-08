@@ -198,7 +198,7 @@ Embedding Model 会把文本转换为固定维度的浮点数数组。
 - 表达方式不同，但含义接近，也有机会被检索到。
 - 向量的每一维通常没有可以直接解释的业务含义。
 
-本节使用 LangChain 的 OpenAIEmbeddings 适配器，并通过 embed_documents() 批量生成文档向量。
+本节使用 LangChain 的 OpenAIEmbeddings 适配器，连接硅基流动兼容 OpenAI 的 Embedding API，并通过 embed_documents() 批量生成文档向量。请求地址为 https://api.siliconflow.cn/v1/embeddings。
 
 需要区分两个模型：
 
@@ -207,7 +207,7 @@ Embedding Model 会把文本转换为固定维度的浮点数数组。
 | Chat Model | 根据上下文理解问题并生成自然语言回答 |
 | Embedding Model | 把文本编码为向量，供后续相似度检索 |
 
-Embedding Model 不负责回答用户问题。
+Embedding Model 不负责回答用户问题。默认使用硅基流动免费模型 BAAI/bge-m3，官方模型信息标注为多语言、1024 维、最大 8192 Token。注意选择精确模型 ID `BAAI/bge-m3`；不要误选收费的 `Pro/BAAI/bge-m3`。价格以[硅基流动官方模型价格页](https://siliconflow.cn/pricing)当前显示为准。
 
 重要约束：建立索引和查询时应使用兼容的同一套 Embedding 模型及向量维度。更换 Embedding 模型后，旧向量和新向量通常不能直接混合比较，需要重新构建索引。
 
@@ -215,12 +215,12 @@ Embedding Model 不负责回答用户问题。
 
 本节继续复用项目已有 .env：
 
-- EMBEDDING_MODEL：嵌入模型名称，默认 text-embedding-3-small。
-- EMBEDDING_API_KEY：可选；未设置时回退使用 LLM_API_KEY。
-- EMBEDDING_BASE_URL：可选；未设置时回退使用 LLM_BASE_URL。
+- EMBEDDING_MODEL：嵌入模型名称，默认 BAAI/bge-m3。
+- SILICONFLOW_API_KEY：可选；未设置时回退使用 LLM_API_KEY。
+- EMBEDDING_BASE_URL：可选；未设置时回退使用 EMBEDDING_BASE_URL。
 - EMBEDDING_TIMEOUT_SECONDS：可选；未设置时回退使用 LLM_TIMEOUT_SECONDS。
 
-Chat API 和 Embedding API 虽然都可以采用 OpenAI 兼容接口，但并不是每个模型供应商都提供 Embedding 接口。若当前 LLM_BASE_URL 不支持 embeddings，请配置单独的 EMBEDDING_BASE_URL 和 EMBEDDING_API_KEY，并选择该服务实际支持的模型名称。
+Chat API 和 Embedding API 虽然都可以采用 OpenAI 兼容接口，但并不是每个模型供应商都提供 Embedding 接口。若当前 EMBEDDING_BASE_URL 不支持 embeddings，请配置单独的 EMBEDDING_BASE_URL 和 SILICONFLOW_API_KEY，并选择该服务实际支持的模型名称。
 
 代码将 SDK 隐式重试设为 0，避免和应用层重试策略叠加；本节先把调用边界讲清楚，后续再完善统一的 Embedding 可靠性策略。
 
@@ -268,10 +268,10 @@ python -m app.lesson13 preview --chunk-size 400 --chunk-overlap 60
 先确认本地 .env 中已经配置 Embedding API：
 
 ~~~env
-EMBEDDING_MODEL=text-embedding-3-small
+EMBEDDING_MODEL=BAAI/bge-m3
 ~~~
 
-如果 Embedding 服务和聊天模型使用相同的 OpenAI 兼容地址，可以复用 LLM_API_KEY 和 LLM_BASE_URL；否则配置单独的 Embedding API 地址与密钥。
+如果 Embedding 服务和聊天模型使用相同的 OpenAI 兼容地址，可以复用 SILICONFLOW_API_KEY 和 EMBEDDING_BASE_URL；否则配置单独的 Embedding API 地址与密钥。
 
 执行：
 
@@ -282,7 +282,7 @@ python -m app.lesson13 ingest
 也可以指定模型和切分参数：
 
 ~~~powershell
-python -m app.lesson13 ingest --embedding-model text-embedding-3-small --chunk-size 400 --chunk-overlap 60
+python -m app.lesson13 ingest --embedding-model BAAI/bge-m3 --chunk-size 400 --chunk-overlap 60
 ~~~
 
 成功后会输出：
