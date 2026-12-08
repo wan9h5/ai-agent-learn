@@ -150,4 +150,4 @@ python -m app.lesson13 ingest
 python -m pytest tests/test_lesson13.py -q
 ~~~
 
-preview 不调用模型；ingest 调用 Embedding API，默认模型为 text-embedding-3-small。Embedding API 配置优先读取 EMBEDDING_* 环境变量，未单独配置时可回退复用 LLM_* 配置。向量输出为 data/rag/lesson13_embeddings.jsonl，生成数据不提交到 Git。
+preview 不调用模型；ingest 调用 Embedding API，默认使用硅基流动免费 Embedding 模型 BAAI/bge-m3（1024 维）；配置 SILICONFLOW_API_KEY、EMBEDDING_BASE_URL=https://api.siliconflow.cn/v1 和 EMBEDDING_MODEL=BAAI/bge-m3。Embedding 密钥与聊天模型密钥分开保存。向量输出为 data/rag/lesson13_embeddings.jsonl，生成数据不提交到 Git。
