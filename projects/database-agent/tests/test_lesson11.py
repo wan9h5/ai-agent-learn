@@ -226,7 +226,7 @@ def test_agent_reads_schema_executes_sql_and_returns_final_answer(tmp_path):
             ),
         ],
     )
-    final_answer = AIMessage(content="数据库中共有 5 笔订单，总金额为 773 元。")
+    final_answer = AIMessage(content="数据库中共有 5 笔订单，总金额为 730 元。")
     model = FakeModel([schema_call, sql_call, final_answer])
 
     result = run_database_agent(
@@ -242,7 +242,7 @@ def test_agent_reads_schema_executes_sql_and_returns_final_answer(tmp_path):
     assert result.stop_reason == "completed"
     assert result.tool_round_count == 2
     assert result.tool_call_count == 2
-    assert result.answer == "数据库中共有 5 笔订单，总金额为 773 元。"
+    assert result.answer == "数据库中共有 5 笔订单，总金额为 730 元。"
 
     second_invocation = model.invocations[1]
     assert isinstance(second_invocation[-1], ToolMessage)
@@ -254,7 +254,7 @@ def test_agent_reads_schema_executes_sql_and_returns_final_answer(tmp_path):
     sql_result = json.loads(third_invocation[-1].content)
     assert sql_result["ok"] is True
     assert sql_result["rows"] == [
-        {"order_count": 5, "total_yuan": 773.0}
+        {"order_count": 5, "total_yuan": 730.0}
     ]
 
 
