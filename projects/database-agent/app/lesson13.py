@@ -258,7 +258,7 @@ def build_embeddings(model_name: str | None = None) -> OpenAIEmbeddings:
         os.getenv("LLM_TIMEOUT_SECONDS", "60"),
     )
 
-    if not api_key or api_key == "replace-with-your-api-key":
+    if not api_key or api_key == "replace-with-your-siliconflow-api-key":
         raise EmbeddingConfigurationError(
             "请在本地 .env 中配置 SILICONFLOW_API_KEY（不要把密钥写入源码或提交到 Git）。"
         )
