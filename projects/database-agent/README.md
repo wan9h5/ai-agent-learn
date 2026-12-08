@@ -1,27 +1,27 @@
 # Database Agent：持续演进的课程项目
 
-当前阶段：**S1-01 至 S3-03 的课程代码已加入；S4-01 Schema 读取与 S4-02 自然语言转 SQL 已加入，等待本地运行验收。**
+当前阶段：**S1-01 至 S3-03 的课程代码已加入；S4-01 Schema 读取、S4-02 自然语言转 SQL、S4-03 SQL 安全控制已加入，等待本地运行验收。**
 
-项目目前提供真实模型调用、多轮历史、结构化输出、可靠模型调用、LangChain Agent 循环，以及基于 SQLite 的 Database Agent。S4-01 读取真实 Schema；S4-02 根据 Schema 生成并执行只读 SQL，再将结果交给模型解释。
+项目目前提供真实模型调用、多轮历史、结构化输出、可靠模型调用、LangChain Agent 循环，以及基于 SQLite 的 Database Agent。S4-01 读取真实 Schema；S4-02 根据 Schema 生成并执行只读 SQL；S4-03 在执行前加入表白名单、SQL 权限、查询超时和人工确认。
 
 ## S3-01：Function Calling / Tool Calling
 
 课程文档：[S3-01 Function Calling / Tool Calling 执行机制](../../courses/week-03/S3-01-function-calling.md)
 
 新增文件：
-- \`app/lesson07.py\`：定义指标查询工具、绑定工具、解析模型工具调用请求、通过白名单执行工具、构造 ToolMessage 并将结果交还模型。
-- \`tests/test_lesson07.py\`：覆盖工具结果、未知工具、tool_call_id 关联、完整工具调用链、直接回答和空输入。
+- app/lesson07.py：定义指标查询工具、绑定工具、解析模型工具调用请求、通过白名单执行工具、构造 ToolMessage 并将结果交还模型。
+- tests/test_lesson07.py：覆盖工具结果、未知工具、tool_call_id 关联、完整工具调用链、直接回答和空输入。
 
 运行示例：
 
 ~~~powershell
-.\\.venv\\Scripts\\python.exe -m app.lesson07 "查询订单数的定义和计算口径"
+.\.venv\Scripts\python.exe -m app.lesson07 "查询订单数的定义和计算口径"
 ~~~
 
 离线测试：
 
 ~~~powershell
-.\\.venv\\Scripts\\python.exe -m pytest -q tests/test_lesson07.py
+.\.venv\Scripts\python.exe -m pytest -q tests/test_lesson07.py
 ~~~
 
 本节工具查询项目内置指标目录，不连接数据库或执行 SQL。当前实现只演示一轮工具调用；Agent 循环和终止条件安排在 S3-03。
@@ -31,36 +31,35 @@
 课程文档：[S3-02 工具定义、参数 Schema 与结果返回](../../courses/week-03/S3-02-tool-definition-schema-results.md)
 
 新增文件：
-- \`app/lesson08.py\`：使用两个职责不同的工具演示显式 Pydantic args_schema、工具注册表、参数校验、业务结果、工具异常和 ToolMessage 回传。
-- \`tests/test_lesson08.py\`：覆盖 Schema、正常工具结果、别名、未知指标、搜索、非法参数、未知工具、工具异常、多工具调用和模型结果回传。
+- app/lesson08.py：使用两个职责不同的工具演示显式 Pydantic args_schema、工具注册表、参数校验、业务结果、工具异常和 ToolMessage 回传。
+- tests/test_lesson08.py：覆盖 Schema、正常工具结果、别名、未知指标、搜索、非法参数、未知工具、工具异常、多工具调用和模型结果回传。
 
 运行示例：
 
 ~~~powershell
-.\\.venv\\Scripts\\python.exe -m app.lesson08 schema
-.\\.venv\\Scripts\\python.exe -m app.lesson08 lookup "订单数"
-.\\.venv\\Scripts\\python.exe -m app.lesson08 search "订单"
-.\\.venv\\Scripts\\python.exe -m app.lesson08 ask "订单数的定义和计算口径是什么？"
+.\.venv\Scripts\python.exe -m app.lesson08 schema
+.\.venv\Scripts\python.exe -m app.lesson08 lookup "订单数"
+.\.venv\Scripts\python.exe -m app.lesson08 search "订单"
+.\.venv\Scripts\python.exe -m app.lesson08 ask "订单数的定义和计算口径是什么？"
 ~~~
 
 离线测试：
 
 ~~~powershell
-.\\.venv\\Scripts\\python.exe -m pytest -q tests/test_lesson08.py
+.\.venv\Scripts\python.exe -m pytest -q tests/test_lesson08.py
 ~~~
 
 schema、lookup 和 search 命令不调用模型；ask 命令使用已有 .env 配置并产生真实模型请求。测试使用 FakeModel，不需要 API Key。
 
 本节仍使用内置指标目录，不连接真实数据库，不执行 SQL；只实现一轮工具调用，不包含持续 Agent 循环。
 
-
 ## S3-03：使用 LangChain 构建 Agent 循环
 
 课程文档：[S3-03 使用 LangChain 构建 Agent 循环](../../courses/week-03/S3-03-langchain-agent-loop.md)
 
 新增文件：
-- `app/lesson09.py`：复用第八节的工具和注册表，加入多轮 Agent Loop、完整消息历史、最大工具调用轮次和不带工具的最终归纳。
-- `tests/test_lesson09.py`：覆盖多轮工具调用、单轮多个工具、直接回答、最大轮次、未知工具、非法配置和最终归纳边界。
+- app/lesson09.py：复用原有工具和注册表，加入多轮 Agent Loop、完整消息历史、最大工具调用轮次和不带工具的最终归纳。
+- tests/test_lesson09.py：覆盖多轮工具调用、单轮多个工具、直接回答、最大轮次、未知工具、非法配置和最终归纳边界。
 
 运行示例：
 
@@ -79,7 +78,6 @@ schema、lookup 和 search 命令不调用模型；ask 命令使用已有 .env �
 本节复用原有 .env 和模型配置，不新增依赖。最大轮次限制的是模型请求工具的轮数；达到上限后，最多再进行一次不绑定工具的最终归纳。本节仍不连接真实数据库，也不执行 SQL。
 
 ---
-
 
 ## S4-01：数据库 Schema 与元数据读取
 
@@ -107,4 +105,28 @@ python -m app.lesson11 ask "统计每个客户的订单数量和消费总额，�
 python -m pytest tests/test_lesson11.py -q
 ~~~
 
-init/schema/sql 不需要模型 API Key；ask 沿用现有 .env。数据库路径由后端闭包绑定，不作为模型工具参数。本节提供基础只读保护和 100 行返回上限；更完整的 SQL 策略、超时和人工确认安排在 S4-03。
+init/schema/sql 不需要模型 API Key；ask 沿用现有 .env。数据库路径由后端闭包绑定，不作为模型工具参数。本节提供基础只读保护和 100 行返回上限。
+
+## S4-03：只读权限、SQL 限制、超时和人工确认
+
+课程文档：[S4-03 只读权限、SQL 限制、超时和人工确认](../../courses/week-04/S4-03-sql-security-timeout-human-approval.md)
+
+新增文件：
+- app/lesson12.py：在原有 Agent Loop 上增加只读连接、表白名单、SQLite Authorizer、查询超时、行数限制和人工确认回调。
+- tests/test_lesson12.py：覆盖 SQL 权限、未授权表、危险函数、查询超时、人工拒绝/批准及完整 Agent 调用链。
+
+运行示例：
+
+~~~powershell
+python -m app.lesson12 init
+python -m app.lesson12 schema
+python -m app.lesson12 sql "SELECT COUNT(*) AS order_count FROM orders"
+python -m app.lesson12 ask "统计每个客户的订单数量和消费总额，金额按元展示。"
+python -m pytest tests/test_lesson12.py -q
+~~~
+
+sql 和 ask 在执行查询前都会展示 SQL 并要求输入 y。没有人工确认回调时，工具默认拒绝执行。init/schema/sql 不需要模型 API Key；ask 沿用现有 .env。
+
+本节没有重新实现 Agent Loop，而是复用第九课的 run_agent_loop，只替换为具备后端安全控制的数据库工具。
+
+第四周完成后，Database Agent 已具备 Schema 读取、自然语言转 SQL、查询结果处理和基础安全控制。下一周进入 RAG。
