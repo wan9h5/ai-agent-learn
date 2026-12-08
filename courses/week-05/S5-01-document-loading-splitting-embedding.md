@@ -240,7 +240,7 @@ Chat API 和 Embedding API 虽然都可以采用 OpenAI 兼容接口，但并不
 依赖：
 
 ~~~powershell
-uv pip install -r requirements.txt
+uv pip install -r requirements.in
 ~~~
 
 本节新增 langchain-text-splitters。Embedding 调用复用已有 langchain-openai，不需要安装另一个模型 SDK。
