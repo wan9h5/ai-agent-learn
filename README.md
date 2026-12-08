@@ -38,6 +38,8 @@
 
 **第十二课：** [S4-03：只读权限、SQL 限制、超时和人工确认](courses/week-04/S4-03-sql-security-timeout-human-approval.md)，为 Database Agent 增加表白名单、SQLite Authorizer、查询超时和人工审批。
 
+**第十三课：** [S5-01：文档解析、切分与 Embedding](courses/week-05/S5-01-document-loading-splitting-embedding.md)，新增 Markdown/TXT 文档加载、Chunk 切分、硅基流动 BAAI/bge-m3 向量化和 JSONL 持久化。
+
 采用“每学一个知识点，就写代码并逐步完善项目”的方式。每节课必须包含概念解释、可运行代码、执行链路分析、项目实践、测试练习、Summary 和 3–5 道面试题及参考答案。
 
 ## 12 周路线
