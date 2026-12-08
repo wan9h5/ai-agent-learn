@@ -119,8 +119,11 @@ def _build_readonly_authorizer(allowed_tables: frozenset[str]):
 
         # SQLITE_READ carries the physical table name in arg1.
         if action == sqlite3.SQLITE_READ:
+            # Some SQLite/Python builds report None for the main database
+            # in the authorizer callback; attached databases still carry their
+            # explicit name and are rejected.
             is_approved_table = (
-                database_name == "main" and arg1 in allowed_tables
+                database_name in {None, "main"} and arg1 in allowed_tables
             )
             return sqlite3.SQLITE_OK if is_approved_table else sqlite3.SQLITE_DENY
 
