@@ -154,10 +154,9 @@ def test_embed_chunks_rejects_wrong_vector_count():
     [
         [[]],
         [[0.1, float("nan")]],
-        [[0.1, 0.2], [0.1, 0.2, 0.3]],
     ],
 )
-def test_embed_chunks_rejects_invalid_or_inconsistent_vectors(vectors):
+def test_embed_chunks_rejects_invalid_vector_values(vectors):
     chunks = split_documents([make_document()], chunk_size=500, chunk_overlap=20)
     embeddings = FakeEmbeddings(vectors=vectors)
 
@@ -168,6 +167,19 @@ def test_embed_chunks_rejects_invalid_or_inconsistent_vectors(vectors):
             embedding_model="fake-embedding-v1",
         )
 
+
+def test_embed_chunks_rejects_inconsistent_vector_dimensions():
+    chunks = split_documents([make_document()], chunk_size=80, chunk_overlap=15)
+    vectors = [[0.1, 0.2] for _ in chunks]
+    vectors[-1] = [0.1, 0.2, 0.3]
+    embeddings = FakeEmbeddings(vectors=vectors)
+
+    with pytest.raises(ValueError, match="维度不一致"):
+        embed_chunks(
+            chunks,
+            embeddings,
+            embedding_model="fake-embedding-v1",
+        )
 
 def test_embed_chunks_requires_a_model_name():
     chunks = split_documents([make_document()], chunk_size=500, chunk_overlap=20)
