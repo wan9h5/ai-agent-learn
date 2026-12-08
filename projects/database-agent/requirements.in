@@ -1,5 +1,7 @@
 # 本节直接依赖；requirements.txt 记录经过测试的完整解析快照。
 httpx[socks]==0.28.1
+fastapi==0.162.0
+uvicorn==0.54.0
 langchain-openai==1.0.1
 langchain-text-splitters==1.2.0
 python-dotenv==1.2.1
