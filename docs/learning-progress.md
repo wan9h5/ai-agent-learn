@@ -131,9 +131,10 @@
 
 - 新增文件：app/lesson13.py、tests/test_lesson13.py、knowledge_base/data_dictionary.md、knowledge_base/business_metrics.md 和 S5-01 讲义。
 - 功能：支持 Markdown/TXT 加载、LangChain Document、RecursiveCharacterTextSplitter、来源与 Chunk 元数据、Embedding API、向量校验和 JSONL 原子持久化。
-- 依赖：新增 langchain-text-splitters；Embedding 复用 langchain-openai。
+- 依赖：新增 langchain-text-splitters；Embedding 复用 langchain-openai 的 OpenAI 兼容客户端，连接 SiliconFlow API。
+- 默认模型：BAAI/bge-m3（官方价格页当前标注免费，1024 维、最大 8192 Token）；不要误选收费的 Pro/BAAI/bge-m3。
 - 测试设计：使用 FakeEmbeddings 覆盖文件读取、空目录、切分参数、来源元数据、向量数量/维度/数值校验和 JSONL 保存。
 - 自动验证：文件已写入 GitHub；尚未在学习者 Windows 环境运行 pytest，也未调用真实 Embedding API。
-- 真实服务联调：待学习者配置 Embedding 服务后运行 ingest；preview 和离线测试不需要 API Key。
+- 真实服务联调：待学习者在本地 .env 配置 SILICONFLOW_API_KEY、EMBEDDING_BASE_URL=https://api.siliconflow.cn/v1 和 EMBEDDING_MODEL=BAAI/bge-m3 后运行 ingest；preview 和离线测试不需要 API Key。之前在聊天中暴露的旧 Key 应先撤销并重新创建，本项目不使用或保存聊天中明文发送的 Key。
 - 学习验收：待完成；教材与代码已准备不代表已经掌握。
 - 下一节：S5-02 向量检索、召回与重排序。
