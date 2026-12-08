@@ -41,3 +41,14 @@ python -m pytest -q
 - 黄色状态：工作流仍在运行或等待执行。
 
 CI 通过只表示当前自动化测试通过，不代表真实模型服务、Embedding 服务或生产环境已经完成联调。
+
+
+## 首次自动运行记录
+
+- 日期：2026-12-08
+- Python：3.12
+- 结果：**183 passed，4 warnings**
+- pip check：通过
+- compileall：通过
+- 真实模型 / Embedding API：未调用；CI 使用离线测试替身。
+- 运行详情：[Python CI #11](https://github.com/wan9h5/ai-agent-learn/actions/runs/48041399868)
