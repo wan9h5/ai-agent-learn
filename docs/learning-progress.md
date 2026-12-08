@@ -138,3 +138,14 @@
 - 真实服务联调：待学习者在本地 .env 配置 SILICONFLOW_API_KEY、EMBEDDING_BASE_URL=https://api.siliconflow.cn/v1 和 EMBEDDING_MODEL=BAAI/bge-m3 后运行 ingest；preview 和离线测试不需要 API Key。之前在聊天中暴露的旧 Key 应先撤销并重新创建，本项目不使用或保存聊天中明文发送的 Key。
 - 学习验收：待完成；教材与代码已准备不代表已经掌握。
 - 下一节：S5-02 向量检索、召回与重排序。
+
+
+### S5-01 GitHub 静态代码审查补充（2026-12-08）
+
+- 已检查 lesson13.py、test_lesson13.py、requirements.in / requirements.txt、.env.example、项目 README 和课程讲义。
+- 修复 CLI 读取 .env 的顺序：现在会先加载环境变量，再解析 EMBEDDING_MODEL，避免忽略用户在 .env 中设置的模型名。
+- 将 Embedding 单次批量文本数限制为 32，降低一次请求过大的风险。
+- 增加 SiliconFlow 配置单元测试，验证 API Key、Base URL、模型名、超时和批量参数；增加缺少 Key 的异常测试。
+- 将生成目录 projects/database-agent/data/rag/ 加入 .gitignore，避免误提交向量数据。
+- 更新根 README 和 Database Agent README，补齐第十三课入口与当前阶段。
+- 说明：本次审查基于 GitHub 源码静态检查；当前执行环境无法连接 GitHub 拉取工作区，因此未实际运行 pytest，也未发送真实 Embedding 请求。测试仍需在本地验收。
