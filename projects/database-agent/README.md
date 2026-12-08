@@ -151,3 +151,19 @@ python -m pytest tests/test_lesson13.py -q
 ~~~
 
 preview 不调用模型；ingest 调用 Embedding API，默认使用硅基流动免费 Embedding 模型 BAAI/bge-m3（1024 维）；配置 SILICONFLOW_API_KEY、EMBEDDING_BASE_URL=https://api.siliconflow.cn/v1 和 EMBEDDING_MODEL=BAAI/bge-m3。Embedding 密钥与聊天模型密钥分开保存。向量输出为 data/rag/lesson13_embeddings.jsonl，生成数据不提交到 Git。
+
+
+## 自动测试（GitHub Actions）
+
+仓库已配置 [Python CI](../../.github/workflows/python-ci.yml)：向 main 推送代码、创建/更新 Pull Request 或手动触发时，自动在 Python 3.12 环境中安装依赖、检查依赖冲突、编译 Python 文件并运行全部离线测试。
+
+本地复现：
+
+~~~powershell
+python -m pip install -r requirements.in
+python -m pip check
+python -m compileall -q app tests
+python -m pytest -q
+~~~
+
+CI 不需要真实模型或硅基流动 API Key；模型和 Embedding 调用均使用 Mock/Fake 测试对象，不会产生 API 费用。详细说明见 [自动测试文档](../../docs/continuous-integration.md)。
