@@ -213,14 +213,27 @@ Embedding Model 不负责回答用户问题。默认使用硅基流动免费模�
 
 ### 7.1 Embedding API 配置
 
-本节继续复用项目已有 .env：
+本节使用硅基流动（SiliconFlow）的 OpenAI 兼容 Embedding API：
 
-- EMBEDDING_MODEL：嵌入模型名称，默认 BAAI/bge-m3。
-- SILICONFLOW_API_KEY：可选；未设置时回退使用 LLM_API_KEY。
-- EMBEDDING_BASE_URL：可选；未设置时回退使用 EMBEDDING_BASE_URL。
-- EMBEDDING_TIMEOUT_SECONDS：可选；未设置时回退使用 LLM_TIMEOUT_SECONDS。
+- 请求地址：`https://api.siliconflow.cn/v1/embeddings`
+- Base URL：`https://api.siliconflow.cn/v1`
+- API Key 环境变量：`SILICONFLOW_API_KEY`
+- 默认模型：`BAAI/bge-m3`
+- 向量维度：1024
+- 最大输入长度：8192 Token
 
-Chat API 和 Embedding API 虽然都可以采用 OpenAI 兼容接口，但并不是每个模型供应商都提供 Embedding 接口。若当前 EMBEDDING_BASE_URL 不支持 embeddings，请配置单独的 EMBEDDING_BASE_URL 和 SILICONFLOW_API_KEY，并选择该服务实际支持的模型名称。
+请在项目本地 `.env` 中配置：
+
+~~~env
+SILICONFLOW_API_KEY=替换为你重新创建的密钥
+EMBEDDING_BASE_URL=https://api.siliconflow.cn/v1
+EMBEDDING_MODEL=BAAI/bge-m3
+EMBEDDING_TIMEOUT_SECONDS=60
+~~~
+
+聊天模型继续使用原有的 `LLM_API_KEY`、`LLM_MODEL` 和 `LLM_BASE_URL`；Embedding 单独读取 `SILICONFLOW_API_KEY`，不会自动回退使用聊天模型密钥。这样可以避免把一个供应商的密钥发送给另一个供应商。
+
+硅基流动官方价格页当前将 `BAAI/bge-m3` 标记为免费；不要误选收费版本 `Pro/BAAI/bge-m3`。免费模型的调用限制和可用性可能调整，以[官方价格页](https://siliconflow.cn/pricing)和模型广场为准。官方 API 文档说明了 Bearer Token、`model`、`input` 和 `encoding_format` 等请求字段，详见[Embeddings API](https://api-docs.siliconflow.cn/docs/api/embeddings-post)。
 
 代码将 SDK 隐式重试设为 0，避免和应用层重试策略叠加；本节先把调用边界讲清楚，后续再完善统一的 Embedding 可靠性策略。
 
@@ -268,10 +281,12 @@ python -m app.lesson13 preview --chunk-size 400 --chunk-overlap 60
 先确认本地 .env 中已经配置 Embedding API：
 
 ~~~env
+SILICONFLOW_API_KEY=替换为你重新创建的密钥
+EMBEDDING_BASE_URL=https://api.siliconflow.cn/v1
 EMBEDDING_MODEL=BAAI/bge-m3
 ~~~
 
-如果 Embedding 服务和聊天模型使用相同的 OpenAI 兼容地址，可以复用 SILICONFLOW_API_KEY 和 EMBEDDING_BASE_URL；否则配置单独的 Embedding API 地址与密钥。
+请使用新创建的密钥，不要继续使用已经在聊天中明文发送的旧密钥。聊天模型的 `LLM_API_KEY` 与 Embedding 的 `SILICONFLOW_API_KEY` 是两套独立配置。
 
 执行：
 
@@ -293,7 +308,7 @@ python -m app.lesson13 ingest --embedding-model BAAI/bge-m3 --chunk-size 400 --c
 - 向量维度。
 - JSONL 输出路径。
 
-预览命令不需要 API Key；ingest 命令会产生真实 Embedding API 请求，可能产生费用。
+预览命令不需要 API Key；ingest 会调用硅基流动的 `BAAI/bge-m3`。该模型在官方价格页当前标记为免费，但仍受账户限流和平台可用性约束；请勿使用收费的 `Pro/BAAI/bge-m3`。
 
 ### 9.3 离线测试
 
