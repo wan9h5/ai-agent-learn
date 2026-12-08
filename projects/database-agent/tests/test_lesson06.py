@@ -322,7 +322,13 @@ def test_api_returns_normalized_timeout_error_without_provider_details():
 
 
 def test_api_rejects_blank_message():
-    with TestClient(app) as client:
-        response = client.post("/intent", json={"message": "   "})
+    # Isolate request validation from model configuration. FastAPI resolves
+    # dependencies even when the request body is invalid.
+    app.dependency_overrides[get_service] = lambda: object()
+    try:
+        with TestClient(app) as client:
+            response = client.post("/intent", json={"message": "   "})
+    finally:
+        app.dependency_overrides.clear()
 
     assert response.status_code == 422
