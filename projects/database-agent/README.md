@@ -1,6 +1,6 @@
 # Database Agent：持续演进的课程项目
 
-当前阶段：**S1-01 至 S3-03、S4-01 至 S4-03 已加入；S5-01 文档加载、切分与硅基流动 Embedding 已加入，等待本地运行验收。**
+当前阶段：**S1-01 至 S3-03、S4-01 至 S4-03 已加入；S5-01 文档入库和 S5-02 向量召回与重排序已加入。**
 
 项目目前提供真实模型调用、多轮历史、结构化输出、可靠模型调用、LangChain Agent 循环，以及基于 SQLite 的 Database Agent。S4-01 读取真实 Schema；S4-02 根据 Schema 生成并执行只读 SQL；S4-03 在执行前加入表白名单、SQL 权限、查询超时和人工确认。
 
@@ -152,6 +152,21 @@ python -m pytest tests/test_lesson13.py -q
 
 preview 不调用模型；ingest 调用 Embedding API，默认使用硅基流动免费 Embedding 模型 BAAI/bge-m3（1024 维）；配置 SILICONFLOW_API_KEY、EMBEDDING_BASE_URL=https://api.siliconflow.cn/v1 和 EMBEDDING_MODEL=BAAI/bge-m3。Embedding 密钥与聊天模型密钥分开保存。向量输出为 data/rag/lesson13_embeddings.jsonl，生成数据不提交到 Git。
 
+
+## S5-02：向量检索、召回与重排序
+
+课程文档：[S5-02 向量检索、召回与重排序](../../courses/week-05/S5-02-vector-retrieval-reranking.md)
+
+第 14 节直接读取第 13 节的 Embedding JSONL。BAAI/bge-m3 编码查询，余弦相似度选出候选，BAAI/bge-reranker-v2-m3 重排。响应保留初始候选、最终结果、Chunk 来源和两种分数。
+
+~~~powershell
+python -m app.lesson14 "客单价的分母是客户数吗？" --candidate-k 8 --top-n 3
+python -m app.lesson14 "客单价的分母是客户数吗？" --vector-only
+python -m uvicorn app.lesson14_api:app --host 127.0.0.1 --port 8000
+python -m pytest -q tests/test_lesson14.py
+~~~
+
+以 JSON 方式向 `POST /retrieval/search` 发送 `query`、`candidate_k`、`top_n` 和 `rerank`，接口文档位于 `/docs`。CLI 和 API 沿用第 13 节的 `SILICONFLOW_API_KEY`。首次创建索引使用 `python -m app.lesson13 ingest`。
 
 ## 自动测试（GitHub Actions）
 

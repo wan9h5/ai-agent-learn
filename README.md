@@ -42,6 +42,8 @@
 
 **第十三课：** [S5-01：文档解析、切分与 Embedding](courses/week-05/S5-01-document-loading-splitting-embedding.md)，新增 Markdown/TXT 文档加载、Chunk 切分、硅基流动 BAAI/bge-m3 向量化和 JSONL 持久化。
 
+**第十四课：** [S5-02：向量检索、召回与重排序](courses/week-05/S5-02-vector-retrieval-reranking.md)，复用第十三课索引，新增余弦召回、硅基流动重排、CLI 和 FastAPI 检索接口。
+
 采用“每学一个知识点，就写代码并逐步完善项目”的方式。每节课必须包含概念解释、可运行代码、执行链路分析、项目实践、测试练习、Summary 和 3–5 道面试题及参考答案。
 
 ## 12 周路线

@@ -151,6 +151,13 @@
 - 说明：本次审查基于 GitHub 源码静态检查；当前执行环境无法连接 GitHub 拉取工作区，因此未实际运行 pytest，也未发送真实 Embedding 请求。测试仍需在本地验收。
 
 
+## S5-02：向量检索、召回与重排序
+
+- 新增文件：app/lesson14.py、app/lesson14_api.py、tests/test_lesson14.py 和 S5-02 讲义。
+- 功能：复用 S5-01 JSONL，使用 BAAI/bge-m3 生成查询向量、按余弦相似度召回，再用 BAAI/bge-reranker-v2-m3 重排，保留来源及两轮排序信息。
+- 验证：离线测试覆盖索引读入、召回、Mock 重排请求及响应下标映射、CLI、HTTP 入口和异常边界。真实模型排序待用讲义中的固定问题验收。
+- 下一节：S5-03 检索结果注入、来源引用与质量检查。
+
 ## GitHub Actions：自动回归测试
 
 - 工作流：.github/workflows/python-ci.yml，已在 GitHub Actions 中识别并启用。
