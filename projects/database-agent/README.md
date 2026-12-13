@@ -168,6 +168,22 @@ python -m pytest -q tests/test_lesson14.py
 
 以 JSON 方式向 `POST /retrieval/search` 发送 `query`、`candidate_k`、`top_n` 和 `rerank`，接口文档位于 `/docs`。CLI 和 API 沿用第 13 节的 `SILICONFLOW_API_KEY`。首次创建索引使用 `python -m app.lesson13 ingest`。
 
+## S5-03：检索结果注入、来源引用与质量检查
+
+课程文档：[S5-03 检索结果注入、来源引用与质量检查](../../courses/week-05/S5-03-retrieval-context-citation-quality.md)
+
+新增文件：app/lesson15.py、app/lesson15_api.py、tests/test_lesson15.py。
+
+运行示例：
+```powershell
+python -m app.lesson15 "客单价的分母是客户数吗？"
+python -m app.lesson15 "客单价的分母是客户数吗？" --vector-only
+python -m uvicorn app.lesson15_api:app --host 127.0.0.1 --port 8000
+python -m pytest -q tests/test_lesson15.py
+```
+
+本节复用第 14 节检索，完成证据上下文注入、结构化回答、引用校验和后端来源回填。
+
 ## 自动测试（GitHub Actions）
 
 仓库已配置 [Python CI](../../.github/workflows/python-ci.yml)：向 main 推送代码、创建/更新 Pull Request 或手动触发时，自动在 Python 3.12 环境中安装依赖、检查依赖冲突、编译 Python 文件并运行全部离线测试。
