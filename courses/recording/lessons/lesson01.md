@@ -28,7 +28,7 @@
 3. `projects/database-agent/app/direct_api.py`
 4. `projects/database-agent/app/langchain_api.py`
 5. `projects/database-agent/app/cli.py`
-6. `projects/database-agent/tests/test_model_calls.py`
+6. 终端：用于运行两种模型调用方式并观察输出
 
 建议先展示项目目录和这几个文件的关系，不需要先介绍一个具体业务问题。
 
@@ -37,12 +37,11 @@
 工作目录：`projects/database-agent`
 
 ~~~powershell
-.\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m app.cli --backend direct
 .\.venv\Scripts\python.exe -m app.cli --backend langchain
 ~~~
 
-第一条是离线测试；后两条会调用真实模型服务，可能产生费用。录制前确认本地 .env 已配置，不展示 API Key。真实模型调用失败时，不要伪造成功画面，应展示错误排查或使用已经验证过的录制结果并明确说明。
+两条命令都会调用真实模型服务，可能产生费用。录制前确认本地 .env 已配置，不展示 API Key。真实模型调用失败时，不要伪造成功画面，应展示错误排查或使用已经验证过的录制结果并明确说明。
 
 ## 三、视频结构与讲解顺序
 
@@ -284,7 +283,6 @@ CLI main()
 在 `projects/database-agent` 目录执行：
 
 ~~~powershell
-.\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m app.cli --backend direct
 .\.venv\Scripts\python.exe -m app.cli --backend langchain
 .\.venv\Scripts\python.exe -m app.cli --backend langchain --question "解释一下 ChatOpenAI 的 invoke 方法"
@@ -292,11 +290,10 @@ CLI main()
 
 录制注意：
 
-- 先展示 pytest 的离线结果。
 - 再分别展示两种后端调用。
 - 不要求两个模型回答逐字相同。
 - 不展示 .env 内容和真实密钥。
-- 若真实 API 暂时不可用，明确说明，不把 Mock 响应伪装成真实模型输出。
+- 若真实 API 暂时不可用，明确说明，不把模拟输出说成真实模型输出。
 
 ## 五、观众需要带走的理解
 
@@ -308,7 +305,7 @@ CLI main()
 4. 直接 HTTP 和 LangChain 的调用差别在哪里？
 5. AIMessage 与 HTTP JSON 的区别是什么？
 6. 为什么需要超时、响应校验和异常分类？
-7. MockTransport 测试能证明什么，不能证明什么？
+7. 为什么要把模型调用逻辑放在独立模块，而不是全部写进 CLI？
 8. 当前项目为什么还不能称为完整 Agent？
 
 ## 六、观众课后问题与口语化参考答案
