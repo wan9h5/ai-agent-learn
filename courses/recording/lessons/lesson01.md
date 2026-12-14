@@ -47,7 +47,7 @@
 
 ### 片段 1：本节代码和整体结构（约 3–5 分钟）
 
-**屏幕展示：** 项目目录及六个代码文件。
+**屏幕展示：** 项目目录、五个核心代码文件和终端运行窗口。
 
 **讲解要点：**
 
@@ -56,24 +56,25 @@
 - 配置、消息、调用实现、命令行入口分开，是为了让职责清楚、减少重复。
 - 先给出整体执行链路：
 
-~~~text
-CLI main()
-  |
-  +--> load_dotenv()
-  |
-  +--> Settings.from_env()
-  |
-  +--> 选择 direct_api.ask / langchain_api.ask
-  |
-  +--> 创建 httpx.Client
-  |
-  +--> 构建 messages
-  |
-  +--> 发送模型请求
-  |
-  +--> 解析并校验文本
-  |
-  +--> 输出结果
+~~~mermaid
+flowchart TD
+    A[cli.main 应用入口] --> B[加载 .env]
+    B --> C[Settings.from_env 读取并校验配置]
+    C --> D[根据 backend 选择调用方式]
+    D --> E[创建 httpx.Client]
+    E --> F{调用路径}
+    F -->|direct| G[direct_api.ask]
+    F -->|langchain| H[langchain_api.ask]
+    G --> I[build_messages 构建消息]
+    I --> J[HTTPX POST 请求]
+    J --> K[解析 HTTP JSON]
+    H --> L[build_messages 构建消息]
+    L --> M[create_model 创建 ChatOpenAI]
+    M --> N[invoke 发起模型调用]
+    N --> O[接收 AIMessage]
+    K --> P[require_text 检查正文]
+    O --> P
+    P --> Q[返回 CLI 并输出结果]
 ~~~
 
 强调：两种后端共享配置、消息构建和 CLI 错误处理，只替换“如何调用模型”。
