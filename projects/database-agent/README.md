@@ -203,3 +203,24 @@ CI 不需要真实模型或硅基流动 API Key；模型和 Embedding 调用均�
 ### CI 首次验收结果
 
 2026-12-08 首次完整 GitHub Actions 回归测试通过：Python 3.12，183 passed，4 warnings；依赖一致性检查和 Python 编译检查均通过。详见 [GitHub Actions Run #11](https://github.com/wan9h5/ai-agent-learn/actions/runs/48041399868)。
+
+## S6-01：State、Node、Edge
+
+课程文档：[S6-01 State、Node、Edge](../../courses/week-06/S6-01-state-node-edge.md)
+
+新增文件：`app/lesson16.py`。本节使用 LangGraph 组织第 15 节已有的 RAG 能力，不重复实现检索与回答逻辑。
+
+安装本节依赖：
+
+```powershell
+python -m pip install "langgraph==1.3.3"
+```
+
+运行示例：
+
+```powershell
+python -m app.lesson16 "客单价的分母是客户数吗？"
+python -m app.lesson16 "客单价的分母是客户数吗？" --vector-only
+```
+
+本节以线性图演示 State、Node、Edge、START/END、compile 和 invoke。条件路由与循环安排在 S6-02。
