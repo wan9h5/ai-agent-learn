@@ -7,7 +7,7 @@
 
 ### S1-01：直接调用模型 API 与 LangChain 的区别
 
-**完整课程：** [S1-01 中文讲解](s1-01-model-api-and-langchain.md) · [可运行项目](../../projects/database-agent/) · [学习进度](../../docs/learning-progress.md)
+**录制大纲：** [第 1 节视频录制大纲](../recording/lessons/lesson01.md) · **完整课程：** [S1-01 中文讲解](s1-01-model-api-and-langchain.md) · [可运行项目](../../projects/database-agent/) · [学习进度](../../docs/learning-progress.md)
 
 **实践任务：** 编写直接 API 调用和 LangChain 调用两个最小版本，比较消息格式、抽象层和适用场景。
 
