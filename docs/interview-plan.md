@@ -48,6 +48,9 @@
 - State、Node、Edge 分别是什么？
 - Workflow 和 Agent 有什么区别？
 - 如何处理循环与终止条件？
+- add_edge 与 add_conditional_edges 有什么区别？路由函数何时读取 State？
+- 业务尝试次数与 recursion_limit 有什么区别？
+- 为什么证据不足和模型调用错误不能采用相同的循环策略？
 - Checkpoint、短期记忆和长期记忆有什么区别？
 - 如何实现人工审核后恢复执行？
 

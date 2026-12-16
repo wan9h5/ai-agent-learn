@@ -166,3 +166,12 @@
 - 本次 CI 首轮发现 7 个旧测试失败，已修复：FastAPI 空输入测试依赖隔离、指标搜索优先匹配指标名、订单示例总额预期修正为 730 元、SQLite Authorizer 对 main 数据库名称为空值的兼容。
 - CI 不配置真实 API Key；模型调用和 Embedding 测试使用 Mock/Fake，不产生真实 API 请求。
 - 最新运行记录：[GitHub Actions Run #11](https://github.com/wan9h5/ai-agent-learn/actions/runs/48041399868)。
+
+
+## S6-02：条件路由、循环与终止条件
+
+- 新增 lesson17.py、test_lesson17.py 和 S6-02 讲义。
+- 功能：复用第 15–16 课，添加条件边、有限检索扩展循环、业务终止与框架步数兜底。
+- 静态 Python 语法检查通过；完整依赖环境下的 pytest 和真实服务联调待验证。CI 使用离线 Fake RAG，不需要 API Key。
+- 学习验收：待完成。
+- 下一节：S6-03 Workflow 与 Agent 的区别及混合架构。

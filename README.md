@@ -46,6 +46,10 @@
 
 **第十五课：** [S5-03：检索结果注入、来源引用与质量检查](courses/week-05/S5-03-retrieval-context-citation-quality.md)，复用检索结果生成带引用的回答，并由后端校验引用和回填真实来源。
 
+**第十六课：** [S6-01：State、Node、Edge](courses/week-06/S6-01-state-node-edge.md)，以线性图编排第 15 课 RAG。
+
+**第十七课：** [S6-02：条件路由、循环与终止条件](courses/week-06/S6-02-conditional-routing-loop-termination.md)，根据证据充分性选择结束或扩大检索范围，加入业务轮数上限与图步数限制。
+
 采用项目驱动的方式，每学一个知识点就通过 AI 生成或完善对应代码，再逐步阅读、审查和验证。学习重点不只是代码如何写，更是理解代码为什么存在、每一步做什么、数据如何流动，以及约束和校验能解决什么问题。
 
 ## 录制课程

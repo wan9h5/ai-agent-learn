@@ -20,6 +20,10 @@
 
 **实践任务：** 根据校验结果走不同分支，设置循环上限和终止条件。
 
+课程文档：[S6-02 条件路由、循环与终止条件](S6-02-conditional-routing-loop-termination.md)
+
+代码：`projects/database-agent/app/lesson17.py`
+
 ### S6-03：Workflow 与 Agent 的区别及混合架构
 
 **实践任务：** 把确定性校验和模型决策放进同一个可控流程，比较两者职责。

@@ -1,6 +1,6 @@
 # Database Agent：持续演进的课程项目
 
-当前阶段：**S1-01 至 S3-03、S4-01 至 S4-03 已加入；S5-01 文档入库、S5-02 向量召回与重排序、S5-03 RAG 回答与来源引用已加入。**
+当前阶段：**S1-01 至 S3-03、S4-01 至 S4-03 已加入；S5-01 文档入库、S5-02 向量召回与重排序、S5-03 RAG 回答与来源引用、S6-01 线性图与 S6-02 条件图已加入。**
 
 项目目前提供真实模型调用、多轮历史、结构化输出、可靠模型调用、LangChain Agent 循环，以及基于 SQLite 的 Database Agent。S4-01 读取真实 Schema；S4-02 根据 Schema 生成并执行只读 SQL；S4-03 在执行前加入表白名单、SQL 权限、查询超时和人工确认。
 
@@ -224,3 +224,18 @@ python -m app.lesson16 "客单价的分母是客户数吗？" --vector-only
 ```
 
 本节以线性图演示 State、Node、Edge、START/END、compile 和 invoke。条件路由与循环安排在 S6-02。
+
+
+## S6-02：条件路由、循环与终止条件
+
+课程文档：[S6-02 条件路由、循环与终止条件](../../courses/week-06/S6-02-conditional-routing-loop-termination.md)
+
+新增 `app/lesson17.py` 和 `tests/test_lesson17.py`。复用第 15 课 RAG 与第 16 课 State/校验；证据不足时扩展检索范围并循环，达到最大尝试次数后保留不足说明。
+
+```powershell
+python -m app.lesson17 "客单价的分母是客户数吗？"
+python -m app.lesson17 "如何识别退款订单？" --candidate-k 2 --top-n 1 --max-attempts 3 --vector-only
+python -m pytest -q tests/test_lesson17.py
+```
+
+不新增依赖或环境变量，沿用第 16 课的 LangGraph 和 RAG 配置。
