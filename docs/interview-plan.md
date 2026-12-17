@@ -47,6 +47,8 @@
 ### LangGraph 与 Memory
 - State、Node、Edge 分别是什么？
 - Workflow 和 Agent 有什么区别？
+- 模型路由与多轮 Agent Loop 有什么区别？哪些步骤应保留为确定性 Workflow？
+- 为什么 LLM 决策节点、条件路由函数、业务执行节点和结果校验节点要分离？
 - 如何处理循环与终止条件？
 - add_edge 与 add_conditional_edges 有什么区别？路由函数何时读取 State？
 - 业务尝试次数与 recursion_limit 有什么区别？

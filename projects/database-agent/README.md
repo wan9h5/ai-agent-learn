@@ -1,6 +1,6 @@
 # Database Agent：持续演进的课程项目
 
-当前阶段：**S1-01 至 S3-03、S4-01 至 S4-03 已加入；S5-01 文档入库、S5-02 向量召回与重排序、S5-03 RAG 回答与来源引用、S6-01 线性图与 S6-02 条件图已加入。**
+当前阶段：**S1-01 至 S3-03、S4-01 至 S4-03 已加入；S5-01 文档入库、S5-02 向量召回与重排序、S5-03 RAG 回答与来源引用、S6-01 线性图、S6-02 条件图与 S6-03 混合架构已加入。**
 
 项目目前提供真实模型调用、多轮历史、结构化输出、可靠模型调用、LangChain Agent 循环，以及基于 SQLite 的 Database Agent。S4-01 读取真实 Schema；S4-02 根据 Schema 生成并执行只读 SQL；S4-03 在执行前加入表白名单、SQL 权限、查询超时和人工确认。
 
@@ -239,3 +239,18 @@ python -m pytest -q tests/test_lesson17.py
 ```
 
 不新增依赖或环境变量，沿用第 16 课的 LangGraph 和 RAG 配置。
+
+## S6-03：Workflow 与 Agent 的区别及混合架构
+
+课程文档：[S6-03 Workflow 与 Agent 的区别及混合架构](../../courses/week-06/S6-03-workflow-agent-hybrid-architecture.md)
+
+新增 `app/lesson18.py` 与 `tests/test_lesson18.py`。模型在三个固定路径中选择指标查询、知识库 RAG 或澄清；后端校验决策，执行既有工具并统一整理结果。复用第 8 课和第 17 课，不新增依赖或环境变量。
+
+```powershell
+python -m app.lesson18 "订单数的计算口径是什么？"
+python -m app.lesson18 "根据资料解释有效订单和退款订单的关系" --max-attempts 2
+python -m app.lesson18 "帮我处理一下"
+python -m pytest -q tests/test_lesson18.py
+```
+
+三条路径均需要聊天模型路由；只有 RAG 路径需要 Embedding 索引及相关服务。本节是单次受约束的模型路由，而不是任意规划的多轮 Agent；不执行真实 SQL 或写操作。
