@@ -7,3 +7,5 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 projects/database-agent/data/rag/
+
+projects/database-agent/data/memory/
