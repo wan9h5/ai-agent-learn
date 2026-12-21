@@ -295,3 +295,15 @@ python -m pytest -q tests/test_lesson19.py
 ```
 
 控制命令：`/remember 销售额`、`/recall`、`/forget`、`/history`、`/clear`、`/session s2`、`/exit`。默认长期记忆文件 data/memory/lesson19.sqlite3 不纳入 Git；短期历史重启即清空。CLI user_id 不是鉴权。本节不包含 Checkpoint 和任务恢复。
+
+### S7-01 进阶：自动提取与语义长期记忆
+
+课程文档：[第 19 课进阶](../../courses/week-07/S7-01-advanced-memory.md)。新增 `app/lesson19_memory_store.py`、`app/lesson19_advanced.py`；基础版不变。复用聊天模型、Embedding 配置、第 18 课混合图和短期历史。独立 SQLite 文件存储用户记忆及向量。
+
+```powershell
+python -m app.lesson19_advanced --user-id alice --session-id s1
+python -m app.lesson19_advanced --user-id alice --session-id s2 --auto-remember
+python -m pytest -q tests/test_lesson19_memory_store.py tests/test_lesson19_advanced.py
+```
+
+`/learn 原文` 显式提取，`/replace 原文` 允许同槽位更新，`/memories`、`/search 问题` 查看和召回，`/forget key`、`/forget-all`、`/purge-expired` 管理遗忘。默认自动提取关闭，默认不覆盖冲突；可选 `--ttl-days`。不新增依赖。真实模型/Embedding 请求使用原 .env，勿提交密钥或记忆数据库。

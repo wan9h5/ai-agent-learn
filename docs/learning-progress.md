@@ -191,3 +191,10 @@
 - 自动验证：Python 编译检查通过；独立记忆类的会话隔离、裁剪和真实 SQLite 读写/更新/删除冒烟检查通过。当前执行环境缺少完整 LangChain/LangGraph/pytest 依赖，未运行完整测试，待 CI 或本地验证；未调用真实模型。
 - 学习验收：待完成。
 - 下一节：S7-02 Checkpoint、持久化与恢复。
+
+### S7-01 进阶（19.6–19.9）
+
+- 新增 lesson19_memory_store.py、lesson19_advanced.py、两份测试和进阶讲义；原基础版不变。
+- 功能：LLM 结构化候选提取及原文证据校验、用户隔离的 SQLite 记忆向量、精确槽位和语义召回、去重/冲突/显式更新、删除和 TTL；复用第 18 课混合图。
+- 验证：Python 编译和 8 项真实 SQLite + Fake Embedding unittest 均通过；使用模拟外部依赖的编排冒烟检查通过。当前环境未安装项目完整 LangChain/LangGraph/pytest，未执行完整 pytest 或真实模型联调；待 CI/本地验证。
+- 学习验收：待完成原第 19 课及新增进阶讲解；下一节仍为 S7-02 Checkpoint。

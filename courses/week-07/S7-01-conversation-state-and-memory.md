@@ -135,3 +135,7 @@ python -m pytest -q tests/test_lesson19.py
 5. **短期记忆是否等于 context window？** 前者在应用侧管理历史；后者是本次模型请求可处理的 Token 容量。即使保存很多轮次，也只能选择适合的内容传入；本例按轮次裁剪，不是精确 Token 控制。
 
 参考：[LangChain Memory 的概念说明](https://docs.langchain.com/oss/python/concepts/memory)、[LangGraph Memory](https://docs.langchain.com/oss/python/langgraph/add-memory)。官方实现通过 State/Checkpointer 与 Store 管理记忆；本节先手写最小应用层存储，下一节才讲 Checkpointer。
+
+## 本节进阶（19.6–19.9）
+
+基础实现完成后继续学习[长期记忆自动提取、语义检索与治理](S7-01-advanced-memory.md)。新增独立可运行模块，覆盖 LLM 候选提取、原文证据校验、Embedding 召回、槽位去重、冲突与显式更新、删除和 TTL。完成两部分再进入 S7-02 Checkpoint。

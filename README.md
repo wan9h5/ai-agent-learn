@@ -52,7 +52,7 @@
 
 **第十八课：** [S6-03：Workflow 与 Agent 的区别及混合架构](courses/week-06/S6-03-workflow-agent-hybrid-architecture.md)，在固定图中加入结构化模型路由，复用指标工具和自适应 RAG，统一结果校验。
 
-**第十九课：** [S7-01：对话状态、短期记忆与长期记忆](courses/week-07/S7-01-conversation-state-and-memory.md)，复用第 18 课混合图，加入按会话隔离的短期历史和按用户持久化的长期偏好。
+**第十九课：** [S7-01：对话状态、短期记忆与长期记忆](courses/week-07/S7-01-conversation-state-and-memory.md)，复用第 18 课混合图，加入按会话隔离的短期历史和按用户持久化的长期偏好；[进阶：LLM 记忆提取、语义检索、去重/冲突/更新与遗忘](courses/week-07/S7-01-advanced-memory.md)。
 
 采用项目驱动的方式，每学一个知识点就通过 AI 生成或完善对应代码，再逐步阅读、审查和验证。学习重点不只是代码如何写，更是理解代码为什么存在、每一步做什么、数据如何流动，以及约束和校验能解决什么问题。
 

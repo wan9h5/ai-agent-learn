@@ -13,6 +13,8 @@
 
 代码：`projects/database-agent/app/lesson19.py`。复用第 18 课图，增加会话隔离和用户偏好持久化。
 
+进阶（19.6–19.9）：[LLM 自动记忆提取、语义检索、去重/冲突/更新与遗忘](S7-01-advanced-memory.md)。代码：`lesson19_memory_store.py`、`lesson19_advanced.py`；不改变第 20 课安排。
+
 **本节必须包含：** 术语中英对照、原理解释、可运行代码、执行链路、项目集成、测试、Summary 和 3–5 道面试题。
 
 ### S7-02：Checkpoint、持久化与恢复
