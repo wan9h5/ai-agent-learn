@@ -60,6 +60,9 @@
 - 如何结合按用户/槽位的精确检索与语义向量检索？为什么要检查 Embedding 模型和维度？
 - 如何处理同槽位重复、冲突、显式更新、删除和 TTL？为什么不能把语义检索结果当成已验证事实？
 - Checkpoint、短期记忆和长期记忆有什么区别？
+- thread_id 与 checkpoint_id 有什么区别，get_state 与 get_state_history 分别返回什么？
+- 如何恢复已持久化的静态断点？为什么不能直接用原输入重新 invoke？
+- Checkpointer 为什么不能保证外部副作用恰好执行一次？如何实现幂等？
 - 如何实现人工审核后恢复执行？
 
 ### MCP 与 Multi-Agent

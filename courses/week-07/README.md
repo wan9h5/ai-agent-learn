@@ -21,6 +21,8 @@
 
 **实践任务：** 保存执行状态，模拟服务中断后恢复任务。
 
+课程文档：[S7-02 Checkpoint、持久化与恢复](S7-02-checkpoint-persistence-recovery.md)。代码：`projects/database-agent/app/lesson20.py`；SQLite 持久化、静态断点、快照和历史查询及跨进程恢复。
+
 **本节必须包含：** 术语中英对照、原理解释、可运行代码、执行链路、项目集成、测试、Summary 和 3–5 道面试题。
 
 ### S7-03：Human-in-the-loop、暂停、审核与继续
