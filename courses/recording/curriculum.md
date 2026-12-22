@@ -411,6 +411,8 @@
 
 ### S7-02：Checkpoint、持久化与恢复
 
+配套代码：`projects/database-agent/app/lesson20.py`；[本节讲义、完整执行链路和参考答案](../week-07/S7-02-checkpoint-persistence-recovery.md)。以 SQLite Checkpoint 的静态断点演示恢复，不引入动态审核；先完整入口和 build_checkpoint_graph，再逐段讲解。
+
 **教学目标：** 理解图执行状态的持久化和恢复。
 
 **代码讲解顺序：**

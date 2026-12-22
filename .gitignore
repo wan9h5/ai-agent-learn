@@ -9,3 +9,4 @@ __pycache__/
 projects/database-agent/data/rag/
 
 projects/database-agent/data/memory/
+projects/database-agent/data/checkpoints/

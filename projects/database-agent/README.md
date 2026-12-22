@@ -307,3 +307,17 @@ python -m pytest -q tests/test_lesson19_memory_store.py tests/test_lesson19_adva
 ```
 
 `/learn 原文` 显式提取，`/replace 原文` 允许同槽位更新，`/memories`、`/search 问题` 查看和召回，`/forget key`、`/forget-all`、`/purge-expired` 管理遗忘。默认自动提取关闭，默认不覆盖冲突；可选 `--ttl-days`。不新增依赖。真实模型/Embedding 请求使用原 .env，勿提交密钥或记忆数据库。
+
+## S7-02：Checkpoint、持久化与恢复
+
+课程文档：[S7-02](../../courses/week-07/S7-02-checkpoint-persistence-recovery.md)。新增 app/lesson20.py，复用第 8 课指标工具，使用 SqliteSaver 和静态断点演示跨进程恢复，不调用 LLM。
+
+```powershell
+python -m pip install -r requirements.in
+python -m app.lesson20 --thread-id task-001 start 订单数
+python -m app.lesson20 --thread-id task-001 inspect
+python -m app.lesson20 --thread-id task-001 resume
+python -m app.lesson20 --thread-id task-001 history
+```
+
+默认数据库 data/checkpoints/lesson20.sqlite3 不纳入 Git；同一任务使用相同 thread_id 和数据库文件。首次启动用新 ID；人工审核在下一课。requirements.txt 是旧解析快照，本节使用 requirements.in 安装直接依赖。

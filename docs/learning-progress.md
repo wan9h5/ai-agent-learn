@@ -198,3 +198,11 @@
 - 功能：LLM 结构化候选提取及原文证据校验、用户隔离的 SQLite 记忆向量、精确槽位和语义召回、去重/冲突/显式更新、删除和 TTL；复用第 18 课混合图。
 - 验证：Python 编译和 8 项真实 SQLite + Fake Embedding unittest 均通过；使用模拟外部依赖的编排冒烟检查通过。当前环境未安装项目完整 LangChain/LangGraph/pytest，未执行完整 pytest 或真实模型联调；待 CI/本地验证。
 - 学习验收：待完成原第 19 课及新增进阶讲解；下一节仍为 S7-02 Checkpoint。
+
+## S7-02：Checkpoint、持久化与恢复
+
+- 新增 lesson20.py、test_lesson20.py 和 S7-02 讲义；复用第 8 课指标工具及第 16 课图结构。
+- 功能：SqliteSaver、thread_id、静态断点、get_state、get_state_history、invoke(None) 跨进程恢复。
+- 依赖：requirements.in 新增 langgraph-checkpoint-sqlite==3.2.0，原 langgraph==1.3.3 不变。
+- 自动验证：Python 3.12.16；5 项本节测试通过，全套离线回归 280 passed、4 warnings，compileall 通过；独立 CLI 进程 start/inspect/resume/history 验证通过。未调用真实模型。
+- 学习验收：开始第 20 课，待完成讲解；第 21 课才引入动态人工审核。
