@@ -8,31 +8,39 @@ from app.lesson19 import ResolvedQuery, SessionHistory
 from app.lesson19_memory_store import SemanticMemoryStore
 
 
+# 提供符合 MemoryEmbeddings 协议的确定性假服务，文档和查询均生成相同方向向量，以便隔离外部依赖。
 class FakeEmbeddings:
     model = "fake"
 
+    # 对每条文档生成 [1, 0]，模拟真实接口返回与输入文本数量对应的向量列表。
     def embed_documents(self, texts):
         return [[1.0, 0.0] for _ in texts]
 
+    # 生成固定查询向量 [1, 0]，与假文档向量的相似度恒为 1。
     def embed_query(self, text):
         return [1.0, 0.0]
 
 
+# 模拟 LLM 结构化调用：保存预设输出及调用记录，既能返回合法结构，也能模拟异常数据。
 class FakeModel:
+    # 接收预设的模型输出，创建空的调用记录列表。
     def __init__(self, output):
         self.output = output
         self.calls = []
 
+    # 记录收到的消息列表以检查提示词数据来源，然后返回预设结果，不调用真实模型。
     def invoke(self, messages):
         self.calls.append(messages)
         return self.output
 
 
+# 构造一份可复用的模型候选响应：用户原文“我关注营收”提供文本证据，预期指标别名被转换为“销售额”。
 def candidate():
     return {"memories": [{"key": "preference.metric", "content": "营收",
                           "evidence": "我关注营收"}]}
 
 
+# 验证抽取模型收到的确实是用户原文，且后端校验原文证据后规范化指标别名。
 def test_extraction_validates_evidence_and_normalizes_metric(monkeypatch):
     model = FakeModel(candidate())
     monkeypatch.setattr(lesson, "build_extract_model", lambda: model)
@@ -47,12 +55,14 @@ def test_extraction_validates_evidence_and_normalizes_metric(monkeypatch):
     {"memories": [{"key": "preference.metric", "content": "营收", "evidence": "我爱营收"}]},
     {"memories": [{"key": "preference.metric", "content": 1, "evidence": "我关注营收"}]},
 ])
+# 参数化传入不支持的槽位、内容不在证据、证据不在原文及内容类型非法的响应，均应拒绝。
 def test_reject_bad_extraction(monkeypatch, payload):
     monkeypatch.setattr(lesson, "build_extract_model", lambda: FakeModel(payload))
     with pytest.raises(ValueError):
         lesson.extract_memory_candidates("我关注营收")
 
 
+# 验证没有候选时学习函数返回空列表，且真实 SQLite 中没有插入记忆。
 def test_empty_extraction_does_not_write(monkeypatch, tmp_path):
     monkeypatch.setattr(lesson, "build_extract_model", lambda: FakeModel({"memories": []}))
     store = SemanticMemoryStore(tmp_path / "memory.db")
@@ -61,6 +71,8 @@ def test_empty_extraction_does_not_write(monkeypatch, tmp_path):
     assert store.list("alice") == []
 
 
+# 验证精确槽位和语义召回命中同一条记忆时仅注入一次，且不注入其他用户的记忆。
+# 同时检查改写查询交给业务图，原问题保存为历史，默认关闭自动提取。
 def test_exact_and_semantic_memory_injected_once(monkeypatch, tmp_path):
     store = SemanticMemoryStore(tmp_path / "memory.db")
     embeddings = FakeEmbeddings()
@@ -71,6 +83,7 @@ def test_exact_and_semantic_memory_injected_once(monkeypatch, tmp_path):
     monkeypatch.setattr(lesson, "build_extract_model", lambda: pytest.fail("默认不提取"))
     calls = []
 
+    # 模拟业务图入口，记录收到的改写问题；返回带 answer/status 的最小 state。
     def graph(query, **kwargs):
         calls.append(query)
         return {"answer": "销售额定义", "status": "completed"}
@@ -88,6 +101,7 @@ def test_exact_and_semantic_memory_injected_once(monkeypatch, tmp_path):
     assert history.get("alice", "new")[0].question == "我关注的指标怎么算？"
 
 
+# 验证开启 auto_remember 后，在业务图返回有效回答时提取用户原文并写入长期记忆，返回 created 状态。
 def test_auto_extract_only_after_valid_answer(monkeypatch, tmp_path):
     store = SemanticMemoryStore(tmp_path / "memory.db")
     history = SessionHistory()
@@ -103,11 +117,13 @@ def test_auto_extract_only_after_valid_answer(monkeypatch, tmp_path):
     assert store.get("alice", "preference.metric").content == "销售额"
 
 
+# 业务图抛出异常时不应自动提取或写入短期历史；验证长期记忆和历史均为空。
 def test_graph_failure_does_not_extract_or_append(monkeypatch, tmp_path):
     store = SemanticMemoryStore(tmp_path / "memory.db")
     history = SessionHistory()
     monkeypatch.setattr(lesson, "build_extract_model", lambda: pytest.fail("不得提取"))
 
+    # 模拟业务图在产生有效回答前失败，以检查记忆副作用不会发生。
     def fail(*a, **k):
         raise RuntimeError("failed")
 
@@ -121,6 +137,7 @@ def test_graph_failure_does_not_extract_or_append(monkeypatch, tmp_path):
     assert history.get("alice", "a") == ()
 
 
+# 验证回答成功但自动提取结果非法时，保留回答、短期历史和警告，不生成错误的长期记忆。
 def test_extraction_failure_preserves_answer(monkeypatch, tmp_path):
     store = SemanticMemoryStore(tmp_path / "memory.db")
     history = SessionHistory()
