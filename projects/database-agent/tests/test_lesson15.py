@@ -261,3 +261,19 @@ def test_http_api_maps_quality_errors_to_bad_gateway(monkeypatch):
 
     assert response.status_code == 502
     assert response.json() == {"detail": "引用校验失败。"}
+
+
+def test_rag_preserves_rerank_fallback_warning():
+    hit = make_hit().model_copy(update={"rerank_score": None})
+    retrieval = SearchResult(query="订单数", embedding_model="fake",
+                             rerank_warning="重排序服务暂时不可用，已使用向量召回结果。",
+                             candidates=[hit], results=[hit])
+    model = FakeAnswerModel(RAGAnswerDraft(
+        answer="根据知识库资料回答。[1]", citation_ids=[1],
+        insufficient_evidence=False, evidence_note="有证据。",
+    ))
+    result = run_rag("订单数", search_fn=FakeSearch(retrieval), answer_model=model,
+                     retry_policy=RetryPolicy(max_attempts=1))
+    assert result.rerank_warning == retrieval.rerank_warning
+    assert result.rerank_model is None
+    assert result.citations[0].source == hit.metadata.source
