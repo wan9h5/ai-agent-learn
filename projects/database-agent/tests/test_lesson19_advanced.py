@@ -36,8 +36,10 @@ class FakeModel:
 
 # 构造一份可复用的模型候选响应：用户原文“我关注营收”提供文本证据，预期指标别名被转换为“销售额”。
 def candidate():
-    return {"memories": [{"key": "preference.metric", "content": "营收",
-                          "evidence": "我关注营收"}]}
+    return lesson.ExtractedMemories(memories=[
+        lesson.MemoryCandidate(key="preference.metric", content="营收",
+                               evidence="我关注营收", replace_existing=False)
+    ])
 
 
 # 验证抽取模型收到的确实是用户原文，且后端校验原文证据后规范化指标别名。
@@ -57,6 +59,11 @@ def test_extraction_validates_evidence_and_normalizes_metric(monkeypatch):
 ])
 # 参数化传入不支持的槽位、内容不在证据、证据不在原文及内容类型非法的响应，均应拒绝。
 def test_reject_bad_extraction(monkeypatch, payload):
+    # Valid schema instances exercise business checks; a bad type is rejected at the model boundary.
+    for item in payload["memories"]:
+        item["replace_existing"] = False
+    if isinstance(payload["memories"][0]["content"], str):
+        payload = lesson.ExtractedMemories.model_validate(payload)
     monkeypatch.setattr(lesson, "build_extract_model", lambda: FakeModel(payload))
     with pytest.raises(ValueError):
         lesson.extract_memory_candidates("我关注营收")
@@ -64,7 +71,7 @@ def test_reject_bad_extraction(monkeypatch, payload):
 
 # 验证没有候选时学习函数返回空列表，且真实 SQLite 中没有插入记忆。
 def test_empty_extraction_does_not_write(monkeypatch, tmp_path):
-    monkeypatch.setattr(lesson, "build_extract_model", lambda: FakeModel({"memories": []}))
+    monkeypatch.setattr(lesson, "build_extract_model", lambda: FakeModel(lesson.ExtractedMemories(memories=[])))
     store = SemanticMemoryStore(tmp_path / "memory.db")
     assert lesson.learn_from_text("订单数是什么？", user_id="alice", store=store,
                                   embeddings=FakeEmbeddings()) == []
@@ -151,3 +158,42 @@ def test_extraction_failure_preserves_answer(monkeypatch, tmp_path):
     assert result.learning_warning
     assert len(history.get("alice", "a")) == 1
     assert store.list("alice") == []
+
+
+def test_natural_correction_updates_existing_memory(monkeypatch, tmp_path):
+    store = SemanticMemoryStore(tmp_path / "memory.db")
+    embeddings = FakeEmbeddings()
+    store.put("alice", "profile.occupation", "前端工程师", embeddings)
+    original = "我之前是前端工程师，现在转做AI工程师了"
+    candidate = lesson.MemoryCandidate(key="profile.occupation", content="AI工程师",
+                                     evidence=original, replace_existing=True)
+    monkeypatch.setattr(lesson, "build_extract_model",
+                        lambda: FakeModel(lesson.ExtractedMemories(memories=[candidate])))
+    monkeypatch.setattr(lesson, "build_resolve_model",
+                        lambda: FakeModel(ResolvedQuery(query=original)))
+    monkeypatch.setattr(lesson, "run_hybrid", lambda *a, **k: {"answer": "已了解"})
+    turn = lesson.run_advanced_memory_turn(
+        original, user_id="alice", session_id="test", history_store=SessionHistory(),
+        memory_store=store, embeddings=embeddings, auto_remember=True,
+    )
+    assert turn.learned[0].status == "updated"
+    assert store.get("alice", "profile.occupation").content == "AI工程师"
+
+
+def test_plain_conflicting_statement_does_not_overwrite(monkeypatch, tmp_path):
+    store = SemanticMemoryStore(tmp_path / "memory.db")
+    embeddings = FakeEmbeddings()
+    store.put("alice", "preference.metric", "订单数", embeddings)
+    monkeypatch.setattr(lesson, "build_extract_model", lambda: FakeModel(candidate()))
+    outcomes = lesson.learn_from_text("我关注营收", user_id="alice", store=store,
+                                     embeddings=embeddings)
+    assert outcomes[0].status == "conflict"
+    assert store.get("alice", "preference.metric").content == "订单数"
+
+
+def test_memory_accepts_metric_outside_tool_catalog(monkeypatch):
+    item = lesson.MemoryCandidate(key="preference.metric", content="复购率",
+                                  evidence="我关注复购率", replace_existing=False)
+    monkeypatch.setattr(lesson, "build_extract_model",
+                        lambda: FakeModel(lesson.ExtractedMemories(memories=[item])))
+    assert lesson.extract_memory_candidates("我关注复购率")[0].content == "复购率"
