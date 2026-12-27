@@ -37,6 +37,10 @@ class RetrievalServiceError(RuntimeError):
     """外部模型调用失败或返回了无效结果。"""
 
 
+class RerankUnavailableError(RetrievalServiceError):
+    """重排服务暂时不可用；有效的向量召回可作为降级结果。"""
+
+
 class QueryEmbeddings(Protocol):
     model: str
 
@@ -77,6 +81,7 @@ class SearchResult(BaseModel):
     query: str
     embedding_model: str
     rerank_model: str | None = None
+    rerank_warning: str | None = None
     candidates: list[SearchHit]
     results: list[SearchHit]
 
@@ -121,9 +126,11 @@ class SiliconFlowReranker:
             response.raise_for_status()
         except httpx.HTTPStatusError as exc:
             status = exc.response.status_code
+            if status == 429 or status >= 500:
+                raise RerankUnavailableError(f"重排序服务返回 HTTP {status}。") from None
             raise RetrievalServiceError(f"重排序服务返回 HTTP {status}。") from None
         except httpx.RequestError as exc:
-            raise RetrievalServiceError(
+            raise RerankUnavailableError(
                 f"重排序请求失败（{type(exc).__name__}）。"
             ) from None
 
@@ -163,7 +170,7 @@ def load_index(path: Path = DEFAULT_OUTPUT_PATH) -> list[IndexedChunk]:
         raise IndexLoadError("无法读取索引文件，请检查路径、权限和 UTF-8 编码。") from None
 
     if not records:
-        raise IndexLoadError("索引为空。请重新运行 python -m app.lesson13 ingest。")
+        raise IndexLoadError("索引为空。请先添加非空文档，再运行 python -m app.lesson13 ingest。")
     return records
 
 
@@ -241,24 +248,32 @@ def search_knowledge(
     ]
     limit = min(top_n, len(candidates))
     results = candidates[:limit]
+    rerank_model = None
+    rerank_warning = None
     if reranker is not None:
-        ranking = reranker.rerank(query, [hit.content for hit in candidates], limit)
-        if not ranking or len(ranking) > limit:
-            raise RetrievalServiceError("重排序服务返回的结果数量无效。")
-        results = []
-        seen_indexes: set[int] = set()
-        for item in ranking:
-            # index 是 documents 数组的下标。按它找回本地文本、来源和召回分数。
-            if not 0 <= item.index < len(candidates) or item.index in seen_indexes:
-                raise RetrievalServiceError("重排序服务返回了越界或重复的候选下标。")
-            hit = candidates[item.index]
-            results.append(hit.model_copy(update={"rerank_score": item.relevance_score}))
-            seen_indexes.add(item.index)
-
+        try:
+            ranking = reranker.rerank(query, [hit.content for hit in candidates], limit)
+        except RerankUnavailableError:
+            # 复用已完成的召回，不再次请求 Embedding，也不把降级伪装成重排成功。
+            rerank_warning = "重排序服务暂时不可用，已使用向量召回结果。"
+        else:
+            if not ranking or len(ranking) > limit:
+                raise RetrievalServiceError("重排序服务返回的结果数量无效。")
+            results = []
+            seen_indexes: set[int] = set()
+            for item in ranking:
+                # index 是 documents 数组的下标。按它找回本地文本、来源和召回分数。
+                if not 0 <= item.index < len(candidates) or item.index in seen_indexes:
+                    raise RetrievalServiceError("重排序服务返回了越界或重复的候选下标。")
+                hit = candidates[item.index]
+                results.append(hit.model_copy(update={"rerank_score": item.relevance_score}))
+                seen_indexes.add(item.index)
+            rerank_model = reranker.model
     return SearchResult(
         query=query,
         embedding_model=index_model,
-        rerank_model=reranker.model if reranker is not None else None,
+        rerank_model=rerank_model,
+        rerank_warning=rerank_warning,
         candidates=candidates,
         results=results,
     )
