@@ -209,6 +209,10 @@ final_message = model.invoke(follow_up_messages)
 5. 工具返回结构化数据并不意味着必须原样展示给用户；可以交给模型解释，也可以由后端直接展示。
 6. 本节只有一次工具调用轮次，不是完整 Agent 循环。持续循环和终止条件属于 S3-03。
 
+### 工程边界补充（第 7 课）
+
+Function Calling / Tool Calling 是模型提出结构化调用请求的机制，不是模型在本地执行代码。工具名称、参数、调用权限以及实际副作用由应用程序控制。单轮示例只帮助观察请求与 ToolMessage 对应关系；真实 Agent 可以继续循环（第 9 课），但不是每次回答都必须调用工具。
+
 ## 9. Summary
 
 - Function Calling / Tool Calling 描述的是模型提出工具调用请求的机制。

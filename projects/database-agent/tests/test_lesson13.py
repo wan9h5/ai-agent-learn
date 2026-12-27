@@ -233,3 +233,23 @@ def test_build_embeddings_rejects_missing_siliconflow_key(monkeypatch):
 
     with pytest.raises(EmbeddingConfigurationError, match="SILICONFLOW_API_KEY"):
         build_embeddings()
+
+
+def test_list_and_ingest_after_removing_last_document(tmp_path, monkeypatch, capsys):
+    from app import lesson13
+
+    source = tmp_path / "knowledge"
+    source.mkdir()
+    document = source / "note.md"
+    document.write_text("订单数。", encoding="utf-8")
+    index = tmp_path / "index.jsonl"
+
+    assert lesson13.main(["list", "--source-dir", str(source)]) == 0
+    assert json.loads(capsys.readouterr().out)[0]["source"] == "note.md"
+    index.write_text("old index data\n", encoding="utf-8")
+    document.unlink()
+    # 空目录重建无需向量服务，并必须移除已经删除文档的旧索引。
+    monkeypatch.setattr(lesson13, "build_embeddings", lambda *a: pytest.fail("不应调用 Embedding"))
+    assert lesson13.main(["ingest", "--source-dir", str(source), "--output", str(index)]) == 0
+    assert json.loads(capsys.readouterr().out)["document_count"] == 0
+    assert index.read_text(encoding="utf-8") == ""

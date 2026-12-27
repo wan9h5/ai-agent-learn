@@ -127,6 +127,10 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/retrieval/search -Cont
 | HTTP 503 | 检查索引文件和本地模型配置 |
 | HTTP 502 或 CLI 模型错误 | 查错误中的服务和状态码。429 表示遇到限流，可对照 `--vector-only` 定位是 Embedding 还是重排 |
 
+### 最小降级机制
+
+向量召回先得到 `candidates` 和 `results = candidates[:limit]`。重排出现网络错误、HTTP 429 或 5xx 时，保留该向量排序结果，返回 `rerank_model=None` 与 `rerank_warning`，不重复生成查询向量。无效下标、非法响应结构、权限／配置错误及 Embedding 或索引错误仍明确失败，不能用降级掩盖数据错误。没有启用重排时没有警告。
+
 ## 10. 本节总结
 
 第 13 节完成文档入库。第 14 节读取同一份索引，把问题转成向量，在本地找候选，再通过重排给候选排序。端到端的输出是带来源的文本块。第 15 节会把这些文本块注入模型上下文，生成带引用的答案并处理证据不足的场景。

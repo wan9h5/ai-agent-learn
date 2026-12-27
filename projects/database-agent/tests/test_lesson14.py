@@ -259,3 +259,20 @@ def test_http_search_maps_index_and_provider_failures(monkeypatch, error, code):
         response = client.post("/retrieval/search", json={"query": "客单价怎么算？"})
     assert response.status_code == code
     assert response.json() == {"detail": str(error)}
+
+
+@pytest.mark.parametrize("status", [429, 503])
+def test_rerank_unavailable_falls_back_to_existing_candidates(index_path, status):
+    embeddings = FakeEmbeddings()
+    with httpx.Client(
+        base_url="https://api.siliconflow.cn/v1",
+        transport=httpx.MockTransport(lambda request: httpx.Response(status)),
+    ) as client:
+        reranker = SiliconFlowReranker(client, "test-model")
+        result = search_knowledge("订单数", load_index(index_path), embeddings,
+                                  top_n=2, reranker=reranker)
+    assert len(embeddings.queries) == 1
+    assert result.results == result.candidates[:2]
+    assert result.rerank_model is None
+    assert result.rerank_warning
+    assert all(hit.rerank_score is None for hit in result.results)
