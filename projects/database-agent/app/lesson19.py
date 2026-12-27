@@ -161,11 +161,10 @@ def resolve_query(
     model = build_resolve_model()
     # lambda 将真正的 invoke 延迟到第 6 课的重试函数内部执行，以便复用错误分类和重试策略。
     raw = invoke_with_retry(lambda: model.invoke(messages))
-    # 正常结构化调用通常返回 ResolvedQuery 实例；这里原有实现也兼容返回字典的替代实现。
-    # 若为实例先 model_dump 转成字典，随后 model_validate 进行本地结构校验并得到实例。
-    # 这是本节现有的防御性重复校验；若调用契约已可靠保证实例及有效性，不必在新代码中机械照搬。
-    data = raw.model_dump() if isinstance(raw, ResolvedQuery) else raw
-    result = ResolvedQuery.model_validate(data, strict=True)
+    # 已绑定 ResolvedQuery；直接使用结构化实例，不重复转换与校验。
+    if not isinstance(raw, ResolvedQuery):
+        raise ValueError("模型未返回 ResolvedQuery 实例。")
+    result = raw
     # 结构正确不代表业务有效：空字符串或全空白的问题不能交给后续业务图。
     if not result.query.strip():
         raise ValueError("模型未返回有效的独立问题。")
