@@ -136,6 +136,9 @@ python -m pytest -q tests/test_lesson19.py
 
 参考：[LangChain Memory 的概念说明](https://docs.langchain.com/oss/python/concepts/memory)、[LangGraph Memory](https://docs.langchain.com/oss/python/langgraph/add-memory)。官方实现通过 State/Checkpointer 与 Store 管理记忆；本节先手写最小应用层存储，下一节才讲 Checkpointer。
 
-## 本节进阶（19.6–19.9）
+## 本节进阶（19.6–19.9，选学）
 
 基础实现完成后继续学习[长期记忆自动提取、语义检索与治理](S7-01-advanced-memory.md)。新增独立可运行模块，覆盖 LLM 候选提取、原文证据校验、Embedding 召回、槽位去重、冲突与显式更新、删除和 TTL。完成两部分再进入 S7-02 Checkpoint。
+
+
+基础版的固定指标和 `/remember` 是隔离持久化机制的教学约定，不是通用产品交互；进阶版用普通问答自动记忆演示真实触发方式。两版均直接使用结构化实例，保留业务校验。
