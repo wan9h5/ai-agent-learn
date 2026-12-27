@@ -318,6 +318,17 @@ python -m pytest tests/test_lesson13.py -q
 
 测试使用 FakeEmbeddings，不调用外部模型服务，也不产生 Token 或 Embedding 费用。
 
+### 9.4 最小知识库文档管理（CLI）
+
+在 `knowledge_base/` 目录中新增、编辑或删除 UTF-8 Markdown/TXT 文件，再运行：
+
+```powershell
+python -m app.lesson13 list
+python -m app.lesson13 ingest
+```
+
+`list` 只读取文件元数据，不请求 Embedding；`ingest` 按当前目录重新构建完整索引，以原子替换方式写入 JSONL。删除或修改文件后必须重新 ingest，否则旧索引仍可能被检索。删除最后一份文档后 ingest 将索引清空（不调用 Embedding），避免继续返回已删除内容。目录不存在或非 UTF-8 等异常仍应报错，不当成空目录。此处直接使用本地文件目录作为最小管理方式，不引入上传 API、数据库、增量索引或额外服务；综合项目再提供简单界面。
+
 ## 10. 关键执行链路
 
 ~~~text
