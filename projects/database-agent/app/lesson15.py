@@ -105,6 +105,7 @@ class RAGResponse(BaseModel):
     result_count: int
     embedding_model: str
     rerank_model: str | None = None
+    rerank_warning: str | None = None
 
 
 class AnswerModel(Protocol):
@@ -215,6 +216,7 @@ def _empty_evidence_response(query: str, retrieval: SearchResult) -> RAGResponse
         result_count=0,
         embedding_model=retrieval.embedding_model,
         rerank_model=retrieval.rerank_model,
+        rerank_warning=retrieval.rerank_warning,
     )
 
 
@@ -280,6 +282,7 @@ def run_rag(
         result_count=len(retrieval.results),
         embedding_model=retrieval.embedding_model,
         rerank_model=retrieval.rerank_model,
+        rerank_warning=retrieval.rerank_warning,
     )
 
 
