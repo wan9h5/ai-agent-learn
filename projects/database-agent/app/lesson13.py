@@ -41,7 +41,7 @@ def _document_id(source: str, content: str) -> str:
     return digest[:20]
 
 
-def load_documents(source_dir: Path) -> list[Document]:
+def load_documents(source_dir: Path, *, allow_empty: bool = False) -> list[Document]:
     """Load UTF-8 Markdown/text files as LangChain Document objects.
 
     Each Document keeps the original relative path and a stable document ID.
@@ -82,7 +82,7 @@ def load_documents(source_dir: Path) -> list[Document]:
             )
         )
 
-    if not documents:
+    if not documents and not allow_empty:
         raise ValueError(
             f"目录中没有可处理的非空 Markdown 或 TXT 文件：{source_root}"
         )
@@ -206,9 +206,11 @@ def embed_chunks(
 def save_embedding_records(
     records: list[dict[str, Any]],
     output_path: Path,
+    *,
+    allow_empty: bool = False,
 ) -> None:
     """Write JSONL atomically so a failed run does not corrupt the previous file."""
-    if not records:
+    if not records and not allow_empty:
         raise ValueError("没有可保存的 Embedding 记录。")
 
     destination = output_path.expanduser().resolve()
@@ -295,8 +297,8 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "mode",
-        choices=["preview", "ingest"],
-        help="preview 只预览文档与文本块；ingest 调用 Embedding API 并保存向量",
+        choices=["list", "preview", "ingest"],
+        help="list 查看文档；preview 预览切分；ingest 重建整个向量索引",
     )
     parser.add_argument(
         "--source-dir",
@@ -334,7 +336,19 @@ def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
 
     try:
-        documents = load_documents(args.source_dir)
+        documents = load_documents(
+            args.source_dir, allow_empty=args.mode in ("list", "ingest")
+        )
+        if args.mode == "list":
+            print(json.dumps([doc.metadata for doc in documents], ensure_ascii=False, indent=2))
+            return 0
+        if not documents:
+            # 最后一份文档删除后重建为空索引，不保留旧文档的向量。
+            save_embedding_records([], args.output, allow_empty=True)
+            print(json.dumps({"status": "completed", "document_count": 0, "chunk_count": 0},
+                             ensure_ascii=False))
+            return 0
+
         chunks = split_documents(
             documents,
             chunk_size=args.chunk_size,
