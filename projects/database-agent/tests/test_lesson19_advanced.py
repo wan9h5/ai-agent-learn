@@ -4,6 +4,7 @@ import json
 import pytest
 
 from app import lesson19_advanced as lesson
+from app.lesson06 import OutputContractError
 from app.lesson19 import ResolvedQuery, SessionHistory
 from app.lesson19_memory_store import SemanticMemoryStore
 
@@ -157,6 +158,26 @@ def test_extraction_failure_preserves_answer(monkeypatch, tmp_path):
     assert result.answer == "回答"
     assert result.learning_warning
     assert len(history.get("alice", "a")) == 1
+    assert store.list("alice") == []
+
+
+def test_extraction_model_error_shows_public_message(monkeypatch, tmp_path):
+    def fail_model(messages):
+        raise OutputContractError("供应商返回的原始错误")
+
+    model = FakeModel(None)
+    monkeypatch.setattr(model, "invoke", fail_model)
+    monkeypatch.setattr(lesson, "build_extract_model", lambda: model)
+    monkeypatch.setattr(lesson, "run_hybrid", lambda *a, **k: {"answer": "回答"})
+    store = SemanticMemoryStore(tmp_path / "memory.db")
+
+    result = lesson.run_advanced_memory_turn(
+        "我关注营收", user_id="alice", session_id="a", history_store=SessionHistory(),
+        memory_store=store, embeddings=FakeEmbeddings(), auto_remember=True,
+    )
+
+    assert result.answer == "回答"
+    assert result.learning_warning == "本轮回答成功，长期记忆提取失败。模型返回的数据未通过结构化输出校验。"
     assert store.list("alice") == []
 
 

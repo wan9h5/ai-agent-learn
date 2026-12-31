@@ -249,6 +249,8 @@ def run_advanced_memory_turn(
         try:
             learned = learn_from_text(query, user_id=user_id, store=memory_store,
                                       embeddings=embeddings, ttl_days=ttl_days)
+        except ModelCallError as exc:
+            warning = f"本轮回答成功，长期记忆提取失败。{exc.public_message}"
         except (ValueError, RuntimeError, OpenAIError, sqlite3.Error, OSError) as exc:
             # 自动学习是辅助能力：提取阶段失败时保留已经完成的回答和短期历史，并返回单独的警告。
             warning = f"本轮回答成功，长期记忆提取失败（{type(exc).__name__}）。"
