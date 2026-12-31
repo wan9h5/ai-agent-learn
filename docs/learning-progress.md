@@ -213,3 +213,11 @@
 - 功能：结构化待办计划、无需模型的直接标题入口、动态 interrupt、Command 恢复、批准/拒绝、真实 SQLite 写入、审核历史、已批准节点重试与稳定任务 ID 去重。
 - 依赖不变；Python 3.12.16、按 requirements.in 直接版本安装依赖。编译检查和 pip check 通过；本节 11 项测试通过，全套离线回归 298 passed、4 warnings（既有测试的依赖警告）；验证独立 CLI 进程恢复及写入后故障重试，未调用真实 LLM。
 - 学习验收：代码已就绪，待第 21 课完整讲解与本地演示；完成后进入 S8-01 MCP。
+
+## S8-01：MCP 架构、Tool、Resource 与 Prompt
+
+- 新增 lesson22.py、lesson22_server.py、test_lesson22.py 和 S8-01 讲义；复用第 8 课指标目录及工具。
+- 功能：Host 启动 stdio Server，MCP Client 协商协议、发现并实际访问 Tool/Resource/Prompt。无需模型或密钥。
+- 依赖：requirements.in 新增官方 MCP SDK v2（mcp==2.0.0）；历史 requirements.txt 快照标记不包含本节新增依赖。
+- 自动验证：Python 静态编译检查通过；当前环境网络限制无法安装指定 MCP SDK v2，完整真实通信测试等待 GitHub Actions 或本地验证，不提前声称通过。
+- 学习验收：代码及教材先提交，讲解从 Host/Client/Server 角色开始。待完成后进入 S8-02 Server。

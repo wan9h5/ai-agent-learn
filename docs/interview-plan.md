@@ -69,7 +69,9 @@
 
 ### MCP 与 Multi-Agent
 - MCP 解决什么问题？与 Tool Calling 有什么区别？
-- MCP Server 和 Client 分别承担什么职责？
+- MCP Host、Client 和 Server 分别承担什么职责？
+- MCP Tool、Resource、Prompt 的发现与访问分别有哪些区别？
+- 能力发现、协议协商、实际工具调用和业务授权为什么必须区分？
 - 什么时候需要 Multi-Agent？
 - Supervisor、Router 和独立 Agent 有什么取舍？
 - 多 Agent 如何共享状态、处理失败和控制成本？

@@ -58,6 +58,8 @@
 
 **第二十一课：** [S7-03：Human-in-the-loop、暂停、审核与继续](courses/week-07/S7-03-human-in-the-loop.md)，将结构化待办任务计划、动态中断、人工批准/拒绝、SQLite 写入及幂等重试组成任务型 Agent 的最小真实闭环。
 
+**第二十二课：** [S8-01：MCP 架构、Tool、Resource 与 Prompt](courses/week-08/S8-01-mcp-architecture-tool-resource-prompt.md)，通过真实 stdio Client/Server 通信，观察三种能力的发现与访问，复用第 8 课指标工具，不调用模型。
+
 采用项目驱动的方式，每学一个知识点就通过 AI 生成或完善对应代码，再逐步阅读、审查和验证。学习重点不只是代码如何写，更是理解代码为什么存在、每一步做什么、数据如何流动，以及约束和校验能解决什么问题。
 
 ## 录制课程

@@ -5,7 +5,7 @@
 
 ## 课程安排
 
-### S8-01：MCP 架构、Tool、Resource 与 Prompt
+### [S8-01：MCP 架构、Tool、Resource 与 Prompt](S8-01-mcp-architecture-tool-resource-prompt.md)
 
 **实践任务：** 理解 MCP 的客户端、服务端和能力发现方式，并与普通工具调用比较。
 

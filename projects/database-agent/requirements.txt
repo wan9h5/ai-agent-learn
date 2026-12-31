@@ -1,4 +1,5 @@
 # 完整依赖快照：2026-12-23 GitHub Actions Python CI（Python 3.12，280 passed）。
+# 注意：这是历史快照；第 22 课新增 MCP，请使用 requirements.in 安装当前直接依赖。
 # 来源： https://github.com/wan9h5/ai-agent-learn/actions/runs/51285446192
 aiosqlite==0.22.1
 annotated-doc==0.0.7

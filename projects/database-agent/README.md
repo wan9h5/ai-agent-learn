@@ -1,6 +1,6 @@
 # Database Agent：持续演进的课程项目
 
-当前阶段：**S1-01 至 S3-03、S4-01 至 S4-03 已加入；S5-01 文档入库、S5-02 向量召回与重排序、S5-03 RAG 回答与来源引用、S6-01 线性图、S6-02 条件图与 S6-03 混合图、S7-01 Memory、S7-02 Checkpoint、S7-03 人工审核与任务执行已加入。**
+当前阶段：**S1-01 至 S3-03、S4-01 至 S4-03 已加入；S5-01 文档入库、S5-02 向量召回与重排序、S5-03 RAG 回答与来源引用、S6-01 线性图、S6-02 条件图与 S6-03 混合图、S7-01 Memory、S7-02 Checkpoint、S7-03 人工审核与任务执行、S8-01 MCP 架构与能力发现已加入。**
 
 项目目前提供真实模型调用、多轮历史、结构化输出、可靠模型调用、LangChain Agent 循环，以及基于 SQLite 的 Database Agent。S4-01 读取真实 Schema；S4-02 根据 Schema 生成并执行只读 SQL；S4-03 在执行前加入表白名单、SQL 权限、查询超时和人工确认。
 
@@ -308,3 +308,16 @@ python -m app.lesson21 --thread-id todo-002 reject
 ## 最小文档管理与检索降级
 
 在 knowledge_base 中新增、更新或删除 Markdown/TXT，运行 `python -m app.lesson13 list` 查看文档并使用 `python -m app.lesson13 ingest` 重建完整索引；空目录重建会清空旧索引。本地文件管理是 CLI 入门方案，不新增服务。重排暂时不可用时使用已有向量召回并返回警告；索引损坏、错误响应与配置错误仍报错。
+
+## S8-01：MCP 架构、Tool、Resource 与 Prompt
+
+课程文档：[S8-01](../../courses/week-08/S8-01-mcp-architecture-tool-resource-prompt.md)。新增 `app/lesson22.py`（CLI Host + MCP Client）、`app/lesson22_server.py`（最小 Server）、`tests/test_lesson22.py`（真实 stdio 通信）。复用第 8 课指标工具和目录。无需模型、密钥、数据库或外部服务。
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.in
+.\.venv\Scripts\python.exe -m app.lesson22 "订单数"
+.\.venv\Scripts\python.exe -m app.lesson22 "不存在的指标"
+.\.venv\Scripts\python.exe -m pytest -q tests/test_lesson22.py
+```
+
+本课新增固定 `mcp==2.0.0`（官方 SDK v2），Host 自动通过 stdio 启动 Server 并协商协议，依次发现和使用 Tool、Resource、Prompt。第 23 课深入 Server，第 24 课接入 Agent 与安全控制。requirements.in 是当前直接依赖清单；旧 requirements.txt 为第 20 课 CI 快照，不包含 MCP 新依赖。
