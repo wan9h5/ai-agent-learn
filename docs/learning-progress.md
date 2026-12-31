@@ -218,6 +218,6 @@
 
 - 新增 lesson22.py、lesson22_server.py、test_lesson22.py 和 S8-01 讲义；复用第 8 课指标目录及工具。
 - 功能：Host 启动 stdio Server，MCP Client 协商协议、发现并实际访问 Tool/Resource/Prompt。无需模型或密钥。
-- 依赖：requirements.in 新增官方 MCP SDK v2（mcp==2.0.0）；历史 requirements.txt 快照标记不包含本节新增依赖。
-- 自动验证：Python 静态编译检查通过；当前环境网络限制无法安装指定 MCP SDK v2，完整真实通信测试等待 GitHub Actions 或本地验证，不提前声称通过。
+- 依赖：requirements.in 新增官方 MCP SDK v2（mcp==2.0.0）；requirements.txt 同步成功 CI 的完整依赖解析快照。
+- 自动验证：Python 3.12.16（Linux）下 pip check、compileall 与完整回归通过，301 passed、4 warnings（既有依赖警告）。首次 CI 发现固定 SDK 2.0.0 需显式传入 stdio_client(SERVER_PARAMS)，已修复；两项真实 MCP stdio 测试通过。详见 [GitHub Actions](https://github.com/wan9h5/ai-agent-learn/actions/runs/52988954542)。当前 Windows 环境网络限制未安装 MCP v2，待学习者在本地演示。
 - 学习验收：代码及教材先提交，讲解从 Host/Client/Server 角色开始。待完成后进入 S8-02 Server。

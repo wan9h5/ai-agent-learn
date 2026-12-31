@@ -320,4 +320,4 @@ python -m app.lesson21 --thread-id todo-002 reject
 .\.venv\Scripts\python.exe -m pytest -q tests/test_lesson22.py
 ```
 
-本课新增固定 `mcp==2.0.0`（官方 SDK v2），Host 自动通过 stdio 启动 Server 并协商协议，依次发现和使用 Tool、Resource、Prompt。第 23 课深入 Server，第 24 课接入 Agent 与安全控制。requirements.in 是当前直接依赖清单；旧 requirements.txt 为第 20 课 CI 快照，不包含 MCP 新依赖。
+本课新增固定 `mcp==2.0.0`（官方 SDK v2），Host 自动通过 stdio 启动 Server 并协商协议，依次发现和使用 Tool、Resource、Prompt。第 23 课深入 Server，第 24 课接入 Agent 与安全控制。requirements.in 是当前直接依赖清单；requirements.txt 已同步第 22 课成功 CI 的 Linux/Python 3.12 依赖快照；Windows 推荐使用 requirements.in。
