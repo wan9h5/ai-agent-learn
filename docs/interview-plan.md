@@ -63,7 +63,9 @@
 - thread_id 与 checkpoint_id 有什么区别，get_state 与 get_state_history 分别返回什么？
 - 如何恢复已持久化的静态断点？为什么不能直接用原输入重新 invoke？
 - Checkpointer 为什么不能保证外部副作用恰好执行一次？如何实现幂等？
-- 如何实现人工审核后恢复执行？
+- interrupt_before 与 interrupt() 的区别？如何利用 Command(resume=...) 传入外部审核决策？
+- 恢复时哪些节点需要重跑？为什么不能在 interrupt() 之前随意产生副作用？
+- 如何把人工批准、执行权限和模型计划区分开？真实写入后发生故障时如何借助业务幂等键避免重复创建？
 
 ### MCP 与 Multi-Agent
 - MCP 解决什么问题？与 Tool Calling 有什么区别？

@@ -1,6 +1,6 @@
 # Database Agent：持续演进的课程项目
 
-当前阶段：**S1-01 至 S3-03、S4-01 至 S4-03 已加入；S5-01 文档入库、S5-02 向量召回与重排序、S5-03 RAG 回答与来源引用、S6-01 线性图、S6-02 条件图与 S6-03 混合图、S7-01 Memory、S7-02 Checkpoint 已加入。**
+当前阶段：**S1-01 至 S3-03、S4-01 至 S4-03 已加入；S5-01 文档入库、S5-02 向量召回与重排序、S5-03 RAG 回答与来源引用、S6-01 线性图、S6-02 条件图与 S6-03 混合图、S7-01 Memory、S7-02 Checkpoint、S7-03 人工审核与任务执行已加入。**
 
 项目目前提供真实模型调用、多轮历史、结构化输出、可靠模型调用、LangChain Agent 循环，以及基于 SQLite 的 Database Agent。S4-01 读取真实 Schema；S4-02 根据 Schema 生成并执行只读 SQL；S4-03 在执行前加入表白名单、SQL 权限、查询超时和人工确认。
 
@@ -287,6 +287,23 @@ python -m app.lesson20 --thread-id task-001 history
 ```
 
 默认数据库 data/checkpoints/lesson20.sqlite3 不纳入 Git；同一任务使用相同 thread_id 和数据库文件。首次启动用新 ID；人工审核在下一课。requirements.txt 已同步成功 CI 的完整依赖快照；requirements.in 记录直接依赖。
+
+## S7-03：Human-in-the-loop、暂停、审核与继续
+
+课程文档：[S7-03](../../courses/week-07/S7-03-human-in-the-loop.md)。新增 `app/lesson21.py`，将结构化任务计划、interrupt、Command(resume=...)、条件路由和真实 SQLite 待办写入组合为最小任务闭环。默认模型入口复用第 6 课配置与重试；`--title` 为无需 API Key 的演示入口。
+
+```powershell
+python -m app.lesson21 --thread-id todo-001 start "完成接口文档" --title
+python -m app.lesson21 --thread-id todo-001 inspect
+python -m app.lesson21 list
+python -m app.lesson21 --thread-id todo-001 approve
+python -m app.lesson21 list
+python -m app.lesson21 --thread-id todo-001 history
+python -m app.lesson21 --thread-id todo-002 start "取消这条待办" --title
+python -m app.lesson21 --thread-id todo-002 reject
+```
+
+默认使用 data/checkpoints/lesson21.sqlite3（不纳入 Git）；可用 --db 隔离演示数据。在同一文件中分别保存 Checkpoint 和业务待办表 lesson21_todos。批准前不创建记录，拒绝不写业务表；稳定 task_id 与唯一约束保障已批准写入重试不重复。仅当已批准执行节点待重试时使用 retry。CLI 不提供生产级鉴权或并发审批，不支持任意 SQL，不改变第 18/19 课问答入口。依赖不变。
 
 ## 最小文档管理与检索降级
 

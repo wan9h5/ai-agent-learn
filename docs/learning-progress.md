@@ -206,3 +206,10 @@
 - 依赖：requirements.in 新增 langgraph-checkpoint-sqlite==3.2.0，原 langgraph==1.3.3 不变。
 - 自动验证：Python 3.12.16；5 项本节测试通过，全套离线回归 280 passed、4 warnings，compileall 通过；独立 CLI 进程 start/inspect/resume/history 验证通过。未调用真实模型。
 - 学习验收：开始第 20 课，待完成讲解；第 21 课才引入动态人工审核。
+
+## S7-03：Human-in-the-loop、暂停、审核与继续
+
+- 新增 lesson21.py、test_lesson21.py 和 S7-03 讲义；复用第 6 课模型调用、第 16～18 课图编排、第 20 课 SQLite Checkpoint。
+- 功能：结构化待办计划、无需模型的直接标题入口、动态 interrupt、Command 恢复、批准/拒绝、真实 SQLite 写入、审核历史、已批准节点重试与稳定任务 ID 去重。
+- 依赖不变；Python 3.12.16、按 requirements.in 直接版本安装依赖。编译检查和 pip check 通过；本节 11 项测试通过，全套离线回归 298 passed、4 warnings（既有测试的依赖警告）；验证独立 CLI 进程恢复及写入后故障重试，未调用真实 LLM。
+- 学习验收：代码已就绪，待第 21 课完整讲解与本地演示；完成后进入 S8-01 MCP。

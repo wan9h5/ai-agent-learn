@@ -56,6 +56,8 @@
 
 **第二十课：** [S7-02：Checkpoint、持久化与恢复](courses/week-07/S7-02-checkpoint-persistence-recovery.md)，使用 SQLite Checkpoint 保存两节点工作流的执行状态，按 thread_id 查看和跨进程恢复任务。
 
+**第二十一课：** [S7-03：Human-in-the-loop、暂停、审核与继续](courses/week-07/S7-03-human-in-the-loop.md)，将结构化待办任务计划、动态中断、人工批准/拒绝、SQLite 写入及幂等重试组成任务型 Agent 的最小真实闭环。
+
 采用项目驱动的方式，每学一个知识点就通过 AI 生成或完善对应代码，再逐步阅读、审查和验证。学习重点不只是代码如何写，更是理解代码为什么存在、每一步做什么、数据如何流动，以及约束和校验能解决什么问题。
 
 ## 录制课程
