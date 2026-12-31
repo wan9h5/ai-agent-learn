@@ -2,14 +2,14 @@
 
 import asyncio
 
-from mcp import Client
+from mcp import Client, stdio_client
 
 from app.lesson22 import SERVER_PARAMS
 
 
 def test_discover_and_use_all_three_primitives():
     async def run():
-        async with Client(SERVER_PARAMS, read_timeout_seconds=15) as client:
+        async with Client(stdio_client(SERVER_PARAMS), read_timeout_seconds=15) as client:
             assert client.protocol_version
             assert client.server_capabilities.tools is not None
             assert client.server_capabilities.resources is not None
@@ -42,7 +42,7 @@ def test_discover_and_use_all_three_primitives():
 
 def test_unsupported_metric_is_a_business_result():
     async def run():
-        async with Client(SERVER_PARAMS, read_timeout_seconds=15) as client:
+        async with Client(stdio_client(SERVER_PARAMS), read_timeout_seconds=15) as client:
             result = await client.call_tool("lookup_metric", {"metric": "不存在的指标"})
             # 通信与工具执行成功，业务层返回不支持该指标；不是协议故障。
             assert not result.is_error

@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from mcp import Client, StdioServerParameters
+from mcp import Client, StdioServerParameters, stdio_client
 
 
 # Host 启动指定的本地 Server 子进程，固定使用当前 Python 环境。
@@ -26,7 +26,7 @@ def print_result(method: str, result) -> None:
 
 async def run_demo(metric: str) -> None:
     """连接 → 发现 → 使用三种能力 → 关闭连接，不调用模型。"""
-    async with Client(SERVER_PARAMS, read_timeout_seconds=15) as client:
+    async with Client(stdio_client(SERVER_PARAMS), read_timeout_seconds=15) as client:
         # SDK 在进入上下文时建立连接，并处理协议版本和能力协商。
         print(f"[connect] protocol={client.protocol_version}")
         print_result("server capabilities", client.server_capabilities)

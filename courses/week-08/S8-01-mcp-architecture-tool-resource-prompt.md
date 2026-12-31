@@ -75,12 +75,12 @@ lookup_metric() 使用已有 LangChain Tool 的 invoke()，复用第 8 课校验
 
 1. main() 解析指标名称，asyncio.run() 驱动异步函数。
 2. StdioServerParameters 指定当前 Python 可执行文件、模块和工作目录；不接受用户传入任意启动命令。
-3. async with Client(...) 创建 stdio 连接，SDK 启动子进程并完成协议协商。打印协议版本、Server capabilities（支持哪种能力类别）。
+3. stdio_client(SERVER_PARAMS) 创建传输对象，async with Client(...) 进入连接上下文，SDK 启动子进程并完成协议协商。打印协议版本、Server capabilities（支持哪种能力类别）。
 4. list_tools()、list_resources()、list_prompts() 返回各类别具体条目。Tool 返回名称、描述、inputSchema 等元数据；Resource 返回 URI；Prompt 返回名称和参数定义。
 5. call_tool()、read_resource()、get_prompt() 才分别执行/读取/获取。返回值属于 MCP 协议结果，而不是 LangChain ToolMessage，也不是最终模型回答。
 6. 离开 async with，通过 SDK 清理连接与子进程。
 
-本课固定 `mcp==2.0.0` 并使用官方 SDK v2 高层 Client 与 MCPServer。v2 默认自动协商，2026-07-28 协议支持 server/discover，连接较早版本时可回退到 initialize / notifications/initialized；因此不要把所有版本的握手写死成 initialize。CLI 实际打印的协议版本以运行结果为准。
+本课固定 `mcp==2.0.0` 并使用官方 SDK v2 高层 Client 与 MCPServer。该版本的 Client 需要接收 stdio_client(SERVER_PARAMS) 创建的传输对象，而不是直接接收 StdioServerParameters 配置。v2 默认自动协商，2026-07-28 协议支持 server/discover，连接较早版本时可回退到 initialize / notifications/initialized；因此不要把所有版本的握手写死成 initialize。CLI 实际打印的协议版本以运行结果为准。
 
 举例帮助理解 tools/call 的基础 JSON-RPC 消息（仅解释核心字段，实际 SDK 可能添加版本相关的 _meta 等；不是抓包）：
 
