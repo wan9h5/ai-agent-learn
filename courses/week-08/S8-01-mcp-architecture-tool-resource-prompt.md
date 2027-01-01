@@ -115,6 +115,46 @@ print_result() 展示真实 SDK 返回对象的 JSON 序列化字段（by_alias=
 
 第二条运行命令通过 MCP 真实调用同一服务；未知指标返回业务错误 ok=false、error="unsupported_metric" 而不是假造统计结果。该工具的业务失败不等于 MCP 传输失败。
 
+
+### 22.5.1 实际输出的字段解析（必讲）
+
+`print_result()` 接收 SDK 的返回对象并用 Pydantic 的 model_dump(mode="json", by_alias=True, exclude_none=True) 序列化：mode 处理 JSON 兼容类型，by_alias 使用协议字段名（如 Python 的 list_changed 对应 JSON 的 listChanged、input_schema 对应 inputSchema），exclude_none 不打印空值；json.dumps 控制中文及缩进。打印的是 SDK 对象的 JSON 表示，而不是带 jsonrpc/id 的完整传输报文。
+
+首先看 `client.server_capabilities`（ServerCapabilities 实例）。第 22 课示例在现代协议协商后输出的能力声明如下：
+
+```json
+{
+  "prompts": {"listChanged": true},
+  "resources": {"subscribe": true, "listChanged": true},
+  "tools": {"listChanged": true}
+}
+```
+
+| 字段 | 类型/含义 | 实际用途 |
+| --- | --- | --- |
+| prompts | 对象，Server 支持提示词类别 | 可以发现和获取 Prompt |
+| resources | 对象，Server 支持资源类别 | 可以发现和读取 Resource |
+| tools | 对象，Server 支持工具类别 | 可以发现和执行 Tool |
+| listChanged | 布尔值，声明支持对应列表变化通知 | 客户端订阅相应事件后，列表变化时可刷新相应的 list 接口 |
+| resources.subscribe | 布尔值，声明支持指定资源内容变化订阅 | 资源内容更新后重新 read_resource(uri)，不是必然重新 list_resources() |
+
+listChanged 声明的是**某类能力列表本身的变化**（例如新增或删除资源/工具、修改工具描述或 Schema）；subscribe 支持**已存在资源的内容变化**（例如 metrics://catalog 中数据改变但 URI 和资源元数据不变）。前者刷新 list_tools/list_resources/list_prompts，后者重读 read_resource。SDK 2.0.0 会根据注册的处理机制自动派生 ServerCapabilities；现代 2026-07-28 协议使用 subscriptions/listen，较早版本可有 resources/subscribe 等方式。布尔值 true 不表示已经订阅、已经发生变化或自动刷新；本课只读取能力声明，没有建立订阅或模拟动态变化。
+
+按终端输出顺序解释其他返回对象；下面是核心字段，实际包含可选字段时对照输出讲解并说明其作用：
+
+| 输出 | SDK 对象 | 需要讲清的字段 |
+| --- | --- | --- |
+| tools/list | ListToolsResult | tools 是工具定义数组；name/description 是工具名称和用途；inputSchema 描述输入 JSON 对象，其 properties 指定各参数结构、required 指定必填项；outputSchema（若提供）描述结构化工具结果契约。不是执行结果。 |
+| resources/list | ListResourcesResult | resources 是可用资源描述数组；uri 是资源标识符，name 是名称，description 是描述，mimeType 是内容类型，如 application/json。此时还没有读取资源正文。 |
+| prompts/list | ListPromptsResult | prompts 是模板描述数组；name 用于 get_prompt 查找，description 表示用途，arguments 描述模板参数名称、描述与 required（必填标志）。不是 LLM 回答。 |
+| tools/call | CallToolResult | content 是内容块数组（type/text 等）；structuredContent 是结构化结果，当前为指标业务字典；isError 表示工具执行错误；业务字典中的 ok 是第 8 课定义的业务成功标志，并非 MCP 协议字段。 |
+| resources/read | ReadResourceResult | contents 是资源内容块数组；uri 标识对应资源，mimeType 描述内容类型，text 是文本内容（本例为完整指标目录的 JSON 字符串，并非已经解析的 dict）。 |
+| prompts/get | GetPromptResult | messages 是渲染后的消息数组；role 表示消息角色（本例 user），content.type 与 content.text 表示消息内容类型和文本。取回消息不是调用 LLM。 |
+
+如果出现 resultType（例如 complete），说明协议结果是否完整；如果出现 nextCursor，则表示列表还有下一页（本例无需分页）；若出现 _meta 等协议元数据，说明其与业务结果的区别，不把附加字段当作业务数据。输出中 label（如 [tools/list]）来自 print_result 的 method 参数，只用于阅读终端，不是发起协议调用。
+
+此外，read_timeout_seconds=15 是 Client 等待单次 MCP 请求响应的默认读取超时，不是整个 run_demo() 的总期限；单次 call_tool 可以覆盖。Client 超时不能证明 Server 上的业务已经停止或回滚。
+
 ## 22.6 常见误区、方案比较与边界
 
 - MCP 不是 Tool Calling。Tool Calling 解决模型如何提出结构化工具调用；MCP 解决应用如何标准化发现和访问外部能力。两者可以组合，模型本身通常不直接执行 MCP 网络请求。

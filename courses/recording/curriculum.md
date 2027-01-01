@@ -467,7 +467,7 @@
 7. 能力发现。
 8. 请求与响应生命周期。
 
-**重点讲清：** MCP 与普通函数调用的区别；协议统一解决什么问题；不同能力类型的职责；Host/Client/Server 的边界。
+**重点讲清：** MCP 与普通函数调用的区别；协议统一解决什么问题；不同能力类型的职责；Host/Client/Server 的边界；逐项解析实际输出（ServerCapabilities、listChanged/subscribe、三类 list 与 call/read/get 的返回对象和字段）。
 
 ### S8-02：使用 Python MCP SDK 编写 MCP Server
 
