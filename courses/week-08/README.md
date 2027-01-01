@@ -11,7 +11,7 @@
 
 **本节必须包含：** 术语中英对照、原理解释、可运行代码、执行链路、项目集成、测试、Summary 和 3–5 道面试题。
 
-### S8-02：使用 Python MCP SDK 编写 MCP Server
+### [S8-02：使用 Python MCP SDK 编写 MCP Server](S8-02-python-mcp-server.md)
 
 **实践任务：** 暴露一个受控的只读查询工具，并提供启动和调试步骤。
 

@@ -221,3 +221,10 @@
 - 依赖：requirements.in 新增官方 MCP SDK v2（mcp==2.0.0）；requirements.txt 同步成功 CI 的完整依赖解析快照。
 - 自动验证：Python 3.12.16（Linux）下 pip check、compileall 与完整回归通过，301 passed、4 warnings（既有依赖警告）。首次 CI 发现固定 SDK 2.0.0 需显式传入 stdio_client(SERVER_PARAMS)，已修复；两项真实 MCP stdio 测试通过。详见 [GitHub Actions](https://github.com/wan9h5/ai-agent-learn/actions/runs/52988954542)。当前 Windows 环境网络限制未安装 MCP v2，待学习者在本地演示。
 - 学习验收：代码及教材先提交，讲解从 Host/Client/Server 角色开始。待完成后进入 S8-02 Server。
+
+## S8-02：使用 Python MCP SDK 编写 MCP Server
+
+- 新增 lesson23_server.py、lesson23.py、test_lesson23.py 和 S8-02 讲义。
+- 功能：注册真实只读 SQL Tool、数据库 Schema Resource、分析 Prompt；由真实 stdio Client 发现并调用。显式初始化第 11 课示例数据库；复用第 12 课只读权限、表白名单、结果上限及查询超时。
+- 依赖不变，使用第 22 课固定 MCP SDK v2。新增真实 stdio 集成测试覆盖正常查询、发现、参数错误、禁止写入和越权访问、缺失数据库；当前 Windows 环境新增代码语法编译通过，直接运行复用的 SQLite 执行器验证了订单数 5 和销售额 730 元；尚未安装 MCP v2，完整 MCP 集成测试交由 GitHub Actions 验证。
+- 学习验收：代码先提交，待完整讲解与运行演示，之后进入 S8-03。

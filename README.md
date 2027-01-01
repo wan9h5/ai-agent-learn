@@ -60,6 +60,8 @@
 
 **第二十二课：** [S8-01：MCP 架构、Tool、Resource 与 Prompt](courses/week-08/S8-01-mcp-architecture-tool-resource-prompt.md)，通过真实 stdio Client/Server 通信，观察三种能力的发现与访问，复用第 8 课指标工具，不调用模型。
 
+**第二十三课：** [S8-02：使用 Python MCP SDK 编写 MCP Server](courses/week-08/S8-02-python-mcp-server.md)，将第 10～12 课已有数据库结构读取、受控只读 SQL 执行封装为 MCP 能力，并用独立 Client 调试。
+
 采用项目驱动的方式，每学一个知识点就通过 AI 生成或完善对应代码，再逐步阅读、审查和验证。学习重点不只是代码如何写，更是理解代码为什么存在、每一步做什么、数据如何流动，以及约束和校验能解决什么问题。
 
 ## 录制课程
