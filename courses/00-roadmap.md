@@ -53,8 +53,8 @@
 ### 第 8 模块：MCP
 - S8-01：MCP 架构、Tool、Resource 与 Prompt
 - S8-02：使用 Python MCP SDK 编写 MCP Server
-- S8-03：MCP Client 接入 Agent 与安全边界
-- 阶段成果：可被 Agent 或其他客户端发现和调用的 MCP 能力。
+- S8-03：MCP Client 接入 Agent 与安全边界（补充实践：订阅变化通知、动态能力发现与缓存刷新）
+- 阶段成果：可被 Agent 或其他客户端发现和调用的 MCP 能力，并通过真实订阅演示理解列表变化与资源内容更新的区别。
 
 ### 第 9 模块：Multi-Agent
 - S9-01：Router、Supervisor、Subagent
