@@ -1,6 +1,6 @@
 # Database Agent：持续演进的课程项目
 
-当前阶段：**S1-01 至 S3-03、S4-01 至 S4-03 已加入；S5-01 文档入库、S5-02 向量召回与重排序、S5-03 RAG 回答与来源引用、S6-01 线性图、S6-02 条件图与 S6-03 混合图、S7-01 Memory、S7-02 Checkpoint、S7-03 人工审核与任务执行、S8-01 MCP 架构与能力发现已加入。**
+当前阶段：**S1-01 至 S3-03、S4-01 至 S4-03 已加入；S5-01 文档入库、S5-02 向量召回与重排序、S5-03 RAG 回答与来源引用、S6-01 线性图、S6-02 条件图与 S6-03 混合图、S7-01 Memory、S7-02 Checkpoint、S7-03 人工审核与任务执行、S8-01 MCP 架构与能力发现、S8-02 只读数据库 MCP Server 已加入。**
 
 项目目前提供真实模型调用、多轮历史、结构化输出、可靠模型调用、LangChain Agent 循环，以及基于 SQLite 的 Database Agent。S4-01 读取真实 Schema；S4-02 根据 Schema 生成并执行只读 SQL；S4-03 在执行前加入表白名单、SQL 权限、查询超时和人工确认。
 
@@ -321,3 +321,17 @@ python -m app.lesson21 --thread-id todo-002 reject
 ```
 
 本课新增固定 `mcp==2.0.0`（官方 SDK v2），Host 自动通过 stdio 启动 Server 并协商协议，依次发现和使用 Tool、Resource、Prompt。第 23 课深入 Server，第 24 课接入 Agent 与安全控制。requirements.in 是当前直接依赖清单；requirements.txt 已同步第 22 课成功 CI 的 Linux/Python 3.12 依赖快照；Windows 推荐使用 requirements.in。
+
+## S8-02：使用 Python MCP SDK 编写 MCP Server
+
+课程文档：[S8-02](../../courses/week-08/S8-02-python-mcp-server.md)。新增 `app/lesson23_server.py`（真实数据库 Server）、`app/lesson23.py`（调试 Client）、`tests/test_lesson23.py`。复用第 10～12 课已有 SQLite 代码，固定后端数据库路径配置、表白名单、行数和查询超时。无需 LLM 或 API Key；依赖不变。
+
+```powershell
+.\.venv\Scripts\python.exe -m app.lesson12 init --db data/mcp/lesson23-demo.db
+.\.venv\Scripts\python.exe -m app.lesson23
+.\.venv\Scripts\python.exe -m app.lesson23 "SELECT SUM(amount_cents) / 100.0 AS sales_yuan FROM orders"
+.\.venv\Scripts\python.exe -m app.lesson23 "DELETE FROM orders"
+.\.venv\Scripts\python.exe -m pytest -q tests/test_lesson23.py
+```
+
+默认查询返回 5 笔订单；删除请求返回工具错误。通过 Resource 读取授权表真实 Schema，通过 Prompt 获取分析消息。可使用 Inspector 独立调试，启动/连接方式见讲义。本课为可信本地调用演示，不包含生产级鉴权或 Agent 适配。
