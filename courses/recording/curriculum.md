@@ -519,17 +519,17 @@
 
 ### S9-01：Router、Supervisor、Subagent
 
-**教学目标：** 理解多 Agent 的职责划分和控制关系。
+**教学目标：** 理解多 Agent 的职责划分和控制关系；复用第 8/9 课指标 Agent 和第 24 课 MCP Database Agent，完成单次单目标委派。
 
 **代码讲解顺序：**
-1. Agent 配置与能力边界。
-2. Router。
-3. Supervisor。
-4. Subagent。
-5. 任务输入结构。
-6. 委派与结果返回。
-7. 状态管理。
-8. 失败路径。
+1. lesson25.py 的四个角色、main 入口与真实执行流程。
+2. RouteDecision、ROUTER_PROMPT 与 route_task：结构化分类而非授权。
+3. run_supervisor：确定性分派与 clarify 分支，对比自治式 LLM Supervisor。
+4. run_metric_agent：复用第 9 课循环和第 8 课工具白名单。
+5. run_database_agent：独立 MCP 会话、复用第 24 课人工审核和只读权限。
+6. 每个专业 Agent 的独立上下文、工具结果与 SupervisorResult 字段。
+7. CLI 实际路由、指标、SQL 批准/拒绝、澄清输出；解释失败不自动切换。
+8. 比较单 Agent 与多 Agent，明确本课不含共享持久状态、并行和动态反复委派。
 
 **重点讲清：** 路由与监督的区别；Agent 的职责如何划分；为什么要限制子 Agent 能力；何时需要共享状态。
 

@@ -64,6 +64,8 @@
 
 **第二十四课：** [S8-03：MCP Client 接入 Agent 与安全边界](courses/week-08/S8-03-mcp-client-agent-security.md)，复用真实数据库 MCP Server，实现模型工具请求、人工审核、协议调用与结果回填，并独立演示订阅通知和缓存刷新。
 
+**第二十五课：** [S9-01：Router、Supervisor、Subagent](courses/week-09/S9-01-router-supervisor-subagent.md)，复用指标目录和 MCP 数据库 Agent，按用户意图单次委派至具有独立能力边界的子 Agent。
+
 采用项目驱动的方式，每学一个知识点就通过 AI 生成或完善对应代码，再逐步阅读、审查和验证。学习重点不只是代码如何写，更是理解代码为什么存在、每一步做什么、数据如何流动，以及约束和校验能解决什么问题。
 
 ## 录制课程
