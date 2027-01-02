@@ -506,9 +506,9 @@
 
 **讲解顺序及验收：**
 1. 回顾第 22 课 ServerCapabilities 的 listChanged 与 subscribe 字段：声明支持不等于已经订阅。根据课程固定的 MCP Python SDK/协商协议版本核对官方订阅与通知 API（现代协议 subscriptions/listen，SDK 对应的实际接口以该固定版本为准）。
-2. Client 初次 list_tools()/list_resources() 与读取指定资源，将结果作为本地缓存的初始状态；建立实际订阅并确认订阅成功。
+2. 建立实际订阅并确认成功，再进行初次 list_tools()/list_resources() 与指定资源读取，将结果作为本地缓存的初始状态，缩小漏事件窗口。
 3. Server 通过受控的演示操作实际新增或删除工具，发布列表变化通知；Client 收到事件后重新 list_tools()，打印刷新前后的工具名称及必要的 Schema。
-4. Server 实际新增或删除资源，发布列表变化通知；Client 收到事件后重新 list_resources()，打印刷新前后的 URI 列表。
+4. Server 实际新增资源（固定 SDK 无公开 remove_resource 方法），发布列表变化通知；Client 收到事件后重新 list_resources()，打印刷新前后的 URI 列表。
 5. Server 修改已存在资源的内容且保持 URI 及描述不变，发布资源内容变化通知；Client 收到事件后 read_resource(uri)，打印刷新前后的正文，不将内容变化误当成资源列表变化。
 6. 讲解真实订阅与通知返回对象、字段、事件方法和数据来源，说明为何无需每次调用都重新发现；订阅断开、事件遗漏时重新连接并发现当前能力，关闭时清理订阅和连接。
 7. 自动测试应证明真实通知确实发生、缓存与服务端最终一致，并区分未订阅、列表变化和内容变化；课堂使用 CLI/print 观察，不逐行讲 test 代码。注明订阅通知是刷新信号，不是权限校验、完整变更数据或缓存一致性的绝对保证。

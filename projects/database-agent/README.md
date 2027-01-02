@@ -1,6 +1,6 @@
 # Database Agent：持续演进的课程项目
 
-当前阶段：**S1-01 至 S3-03、S4-01 至 S4-03 已加入；S5-01 文档入库、S5-02 向量召回与重排序、S5-03 RAG 回答与来源引用、S6-01 线性图、S6-02 条件图与 S6-03 混合图、S7-01 Memory、S7-02 Checkpoint、S7-03 人工审核与任务执行、S8-01 MCP 架构与能力发现、S8-02 只读数据库 MCP Server 已加入。**
+当前阶段：**S1-01 至 S3-03、S4-01 至 S4-03 已加入；S5-01 文档入库、S5-02 向量召回与重排序、S5-03 RAG 回答与来源引用、S6-01 线性图、S6-02 条件图与 S6-03 混合图、S7-01 Memory、S7-02 Checkpoint、S7-03 人工审核与任务执行、S8-01 MCP 架构与能力发现、S8-02 只读数据库 MCP Server、S8-03 MCP Agent 与订阅通知实践已加入。**
 
 项目目前提供真实模型调用、多轮历史、结构化输出、可靠模型调用、LangChain Agent 循环，以及基于 SQLite 的 Database Agent。S4-01 读取真实 Schema；S4-02 根据 Schema 生成并执行只读 SQL；S4-03 在执行前加入表白名单、SQL 权限、查询超时和人工确认。
 
@@ -335,3 +335,16 @@ python -m app.lesson21 --thread-id todo-002 reject
 ```
 
 默认查询返回 5 笔订单；删除请求返回工具错误。通过 Resource 读取授权表真实 Schema，通过 Prompt 获取分析消息。可使用 Inspector 独立调试，启动/连接方式见讲义。本课为可信本地调用演示，不包含生产级鉴权或 Agent 适配。
+
+## S8-03：MCP Client 接入 Agent 与安全边界
+
+课程文档：[S8-03](../../courses/week-08/S8-03-mcp-client-agent-security.md)。`app/lesson24.py` 复用第 23 课数据库 Server，发现工具、适配模型工具定义、读取 Schema、人工审核并实际调用 MCP，再将结果反馈给 LLM。独立的 `app/lesson24_subscription.py` 和 `app/lesson24_subscription_server.py` 演示真实订阅与缓存刷新，不修改第 23 课 Server；依赖不变。
+
+```powershell
+.\.venv\Scripts\python.exe -m app.lesson12 init --db data/mcp/lesson23-demo.db
+.\.venv\Scripts\python.exe -m app.lesson24 "一共有多少笔订单？"
+.\.venv\Scripts\python.exe -m app.lesson24_subscription
+.\.venv\Scripts\python.exe -m pytest -q tests/test_lesson24.py tests/test_lesson24_boundary.py tests/test_lesson24_subscription.py
+```
+
+Agent 需既有 `.env` 模型配置，订阅和离线测试无需 Key。本地可信 stdio 示例不实现生产远程认证。查询前必须批准实际 SQL，Server 仍独立强制只读及表权限等限制。
