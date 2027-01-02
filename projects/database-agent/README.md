@@ -348,3 +348,17 @@ python -m app.lesson21 --thread-id todo-002 reject
 ```
 
 Agent 需既有 `.env` 模型配置，订阅和离线测试无需 Key。本地可信 stdio 示例不实现生产远程认证。查询前必须批准实际 SQL，Server 仍独立强制只读及表权限等限制。
+
+## S9-01：Router、Supervisor、Subagent
+
+课程文档：[S9-01](../../courses/week-09/S9-01-router-supervisor-subagent.md)。新增 `app/lesson25.py`，复用第 8/9 课指标 Agent 和第 24 课真实 MCP Database Agent；模型结构化路由、确定性 Supervisor、一次单目标委派、独立工具集合和失败返回。不新增依赖。
+
+```powershell
+.\.venv\Scripts\python.exe -m app.lesson12 init --db data/mcp/lesson23-demo.db
+.\.venv\Scripts\python.exe -m app.lesson25 "订单数的计算口径是什么？"
+.\.venv\Scripts\python.exe -m app.lesson25 "一共有多少笔订单？"
+.\.venv\Scripts\python.exe -m app.lesson25 "删除所有订单"
+.\.venv\Scripts\python.exe -m pytest -q tests/test_lesson25.py
+```
+
+沿用既有模型 .env；数据库分支仍需人工批准实际 SQL，并受第 23/24 课安全策略约束。单次只执行一个专业 Agent；本课不实现并行调度、共享长期状态或自治式主管循环。

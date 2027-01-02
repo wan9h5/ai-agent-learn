@@ -5,9 +5,9 @@
 
 ## 课程安排
 
-### S9-01：Router、Supervisor、Subagent
+### [S9-01：Router、Supervisor、Subagent](S9-01-router-supervisor-subagent.md)
 
-**实践任务：** 实现路由或监督者模式，并说明各 Agent 的职责边界。
+**实践任务：** 使用结构化 Router 和确定性 Supervisor 单次委派，复用第 9 课指标 Agent 和第 24 课 MCP Database Agent；说明独立上下文、工具权限与失败边界。
 
 **本节必须包含：** 术语中英对照、原理解释、可运行代码、执行链路、项目集成、测试、Summary 和 3–5 道面试题。
 

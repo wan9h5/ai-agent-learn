@@ -235,3 +235,10 @@
 - 功能：MCP 工具发现、模型工具定义适配、真实 Schema 注入、异步 Agent Loop、Host 白名单/参数校验/审批、ToolMessage 结果回填；独立真实订阅实验验证工具新增/移除、资源新增、指定资源正文更新和通知过滤。
 - 依赖不变；已核对本地 MCP SDK 2.0.0 API。当前 Windows 执行环境的 MCP 通信演示未在预期时间内结束；完整测试交由 CI 验证，未调用真实 LLM。
 - 学习验收：待完整讲解、运行及确认；完成后进入第 25 课 Multi-Agent。
+
+## S9-01：Router、Supervisor、Subagent
+
+- 新增 lesson25.py、test_lesson25.py 与 S9-01 讲义；复用第 8/9 课指标 Agent、第 24 课 MCP Database Agent。
+- 功能：结构化 Router、确定性 Supervisor、单目标委派、独立角色信息及工具权限、结果返回与失败处理；审批及 Server 只读约束不变。
+- 依赖不变；本地语法与模块导入检查通过；离线自动化验证包含真实指标工具、MCP/SQLite 查询及批准拒绝，完整回归由 CI 验证，未调用真实 LLM。
+- 学习验收：待完成逐段讲解与演示；下一节讨论并行、任务委派、结果合并与部分失败。
